@@ -11,7 +11,11 @@ async def lifespan(app: FastAPI):
     model_obj.load_model()
     yield
 
-app = FastAPI()
+app = FastAPI(
+    title="Mineral Identifier",
+    description=("Predicts mineral from an image"),
+    lifespan=lifespan
+)
 
 origins = [ "http://localhost",
             "http://localhost:8080",

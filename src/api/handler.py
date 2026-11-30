@@ -1,6 +1,6 @@
 import os 
 import base64
-import time
+import io
 from PIL import Image
 
 import torch
@@ -9,6 +9,7 @@ from pydantic import BaseModel
 from torchvision.models import efficientnet_b0
 from torchvision import datasets, transforms
 
+from model.models import build_model
 
 
 class MineralImage(BaseModel):
@@ -22,11 +23,15 @@ class ModelHandler:
 
     def load_model(self):
 
-        some_path_todo = ""
+        some_path_todo = os.path.join("best_model.pt")
+
+        device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+        print(device)
 
         # TODO load model here and set self.model
         self.model = efficientnet_b0
-        self.model.load_state_dict(torch.load(some_path_todo, weights_only=True))
+        self.model = build_model("efficientnet_b0", num_classes=5).to(device)
+        self.model.load_state_dict(torch.load(some_path_todo, weights_only=True, map_location=device))
         self.model.eval()
 
         self.is_loaded = True
@@ -34,27 +39,28 @@ class ModelHandler:
 
 
     def predict_mineral(self, image_package: MineralImage):
-        print('got here???')
-        decoded_image = self.check_encoding(image_package.uploaded_image)
-        print('oh it decoded')
-        print(os.getcwd())
-        temp = open('test_image/temp.jpeg', 'wb')
-        temp.write(decoded_image)
-        temp.close()
 
-        # TODO implement transforms properly to make it work
-        
-        # TODO find why its breaking with a PIL.UnidentifiedImageError: cannot identify image file 'test_image/temp.jpeg'
-        image = Image.open("test_image/temp.jpeg")
+        decoded_image = self.check_encoding(image_package.uploaded_image)
+
+        image = Image.open(io.BytesIO(decoded_image))
         transform = transforms.Compose([
             transforms.PILToTensor()
-        ]) # with open "test_image"
-        image_tensor = transform(image)
+        ]) 
 
+        image_tensor = transform(image)
         image_tensor = image_tensor.to(torch.device("cpu"), non_blocking=True)
-        result = self.model(image)
+        print(type(self.model))
+        result = self.model(image_tensor.float().unsqueeze(0))
         # ???????????????? foul magic
-        return {'result': result}
+
+        probability = torch.softmax(result, dim=1).cpu().detach().numpy()[0].tolist()
+        probability_number = max(probability)
+        prediction = probability.index(probability_number)
+
+        # TODO match prediction to the correct value for the class (right mineral per position/number)
+        return {'result': prediction,
+                'probability': probability_number,
+                }
 
         # TODO call model to predict stuff post processing/checking image
 
