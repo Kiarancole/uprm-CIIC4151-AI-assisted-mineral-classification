@@ -23,3 +23,4 @@ Notebooks in this folder are used for:
 2. `01_make_splits.ipynb`: produce the fixed 70/15/15 split manifest.
 3. `02_make_cache.ipynb`: produce the verified 224x224 group archives.
 4. `03_train_assigned_model.ipynb`: select one model and run the shared pipeline on all three groups.
+5. `04_pca_experiments.ipynb`: run the PCA experiments on EfficientNet-B0 one at a time and build the experiment log (see `docs/research/pca-experiments.md`).
