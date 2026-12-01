@@ -1,0 +1,291 @@
+{
+  "min_gain": 0.01,
+  "model": "efficientnet_b0",
+  "rows": [
+    {
+      "description": "Preliminary protocol 1.0 (frozen reference)",
+      "experiment": "baseline",
+      "groups": {
+        "high": {
+          "per_class_f1": {
+            "baryte": 0.3742802303262956,
+            "beryl": 0.5294117647058824,
+            "copper": 0.7439824945295405,
+            "fluorite": 0.5968454258675079,
+            "quartz": 0.5849056603773585
+          },
+          "test_macro_f1": 0.565885115161317
+        },
+        "low": {
+          "per_class_f1": {
+            "calcite": 0.5815217391304348,
+            "gypsum": 0.28456375838926173,
+            "hematite": 0.6751054852320675,
+            "pyrite": 0.6657789613848203,
+            "wulfenite": 0.7136929460580913
+          },
+          "test_macro_f1": 0.5841325780389351
+        },
+        "medium": {
+          "per_class_f1": {
+            "azurite": 0.9572192513368984,
+            "cerussite": 0.7006651884700665,
+            "malachite": 0.921443736730361,
+            "pyromorphite": 0.8366533864541833,
+            "smithsonite": 0.608433734939759
+          },
+          "test_macro_f1": 0.8048830595862537
+        }
+      },
+      "test_macro_f1": {
+        "high": 0.565885115161317,
+        "low": 0.5841325780389351,
+        "medium": 0.8048830595862537
+      },
+      "test_pws": 0.6412339910643217,
+      "val_macro_f1": {
+        "high": 0.5751966837583732,
+        "low": 0.5658650915834311,
+        "medium": 0.8055822651764928
+      },
+      "val_pws": 0.6424460397488206
+    },
+    {
+      "delta_per_class_f1": {
+        "high": {
+          "baryte": -0.0029324452179072535,
+          "beryl": -0.019320021586616276,
+          "copper": -0.04056044129760128,
+          "fluorite": 0.011572941479430887,
+          "quartz": -0.02435878537735847
+        },
+        "low": {
+          "calcite": 0.07845316676667935,
+          "gypsum": 0.010095541794900353,
+          "hematite": -0.0004066900513446381,
+          "pyrite": -0.001647148964034506,
+          "wulfenite": 0.034307053941908694
+        },
+        "medium": {
+          "azurite": -0.02104903857094098,
+          "cerussite": 0.010445922641044603,
+          "malachite": 0.0019517084042146582,
+          "pyromorphite": 0.011346613545816675,
+          "smithsonite": 0.014619224561798538
+        }
+      },
+      "delta_test_macro_f1": {
+        "high": -0.015119750400010568,
+        "low": 0.02416038469762183,
+        "medium": 0.0034628861163866764
+      },
+      "delta_test_pws": -0.001688932425564893,
+      "delta_val_pws": 0.005581527171893086,
+      "description": "Baseline protocol plus PCA color augmentation (Fancy PCA) on training images",
+      "experiment": "pca_color",
+      "groups": {
+        "high": {
+          "per_class_f1": {
+            "baryte": 0.37134778510838834,
+            "beryl": 0.5100917431192661,
+            "copper": 0.7034220532319392,
+            "fluorite": 0.6084183673469388,
+            "quartz": 0.560546875
+          },
+          "test_macro_f1": 0.5507653647613064
+        },
+        "low": {
+          "per_class_f1": {
+            "calcite": 0.6599749058971142,
+            "gypsum": 0.2946593001841621,
+            "hematite": 0.6746987951807228,
+            "pyrite": 0.6641318124207858,
+            "wulfenite": 0.748
+          },
+          "test_macro_f1": 0.608292962736557
+        },
+        "medium": {
+          "per_class_f1": {
+            "azurite": 0.9361702127659575,
+            "cerussite": 0.7111111111111111,
+            "malachite": 0.9233954451345756,
+            "pyromorphite": 0.848,
+            "smithsonite": 0.6230529595015576
+          },
+          "test_macro_f1": 0.8083459457026404
+        }
+      },
+      "helps_on_validation": false,
+      "test_macro_f1": {
+        "high": 0.5507653647613064,
+        "low": 0.608292962736557,
+        "medium": 0.8083459457026404
+      },
+      "test_pws": 0.6395450586387568,
+      "val_macro_f1": {
+        "high": 0.5748872758055137,
+        "low": 0.5930035603493511,
+        "medium": 0.8066107231602888
+      },
+      "val_pws": 0.6480275669207137
+    },
+    {
+      "delta_per_class_f1": {
+        "high": {
+          "baryte": -0.01928507998681933,
+          "beryl": -0.011645267243953428,
+          "copper": -0.049326005979922094,
+          "fluorite": 0.0029051975738886293,
+          "quartz": -0.0393601148318129
+        },
+        "low": {
+          "calcite": 0.049376774121019595,
+          "gypsum": 0.01293255972561308,
+          "hematite": 0.010239342354139369,
+          "pyrite": 0.02866548305962413,
+          "wulfenite": 0.02949771542050794
+        },
+        "medium": {
+          "azurite": -0.0002300040250704516,
+          "cerussite": 0.0014133334698872568,
+          "malachite": 0.00878882140917392,
+          "pyromorphite": 0.011831462030665207,
+          "smithsonite": 0.019017245452397802
+        }
+      },
+      "delta_test_macro_f1": {
+        "high": -0.023342254093723924,
+        "low": 0.026142374936180768,
+        "medium": 0.008164171667410569
+      },
+      "delta_test_pws": -0.003993400559402671,
+      "delta_val_pws": -0.0030750056050685703,
+      "description": "Frozen network + logistic regression on full embeddings (control, no PCA)",
+      "experiment": "pca_head:control_no_pca",
+      "groups": {
+        "high": {
+          "per_class_f1": {
+            "baryte": 0.35499515033947626,
+            "beryl": 0.5177664974619289,
+            "copper": 0.6946564885496184,
+            "fluorite": 0.5997506234413965,
+            "quartz": 0.5455455455455456
+          },
+          "test_macro_f1": 0.5425428610675931
+        },
+        "low": {
+          "per_class_f1": {
+            "calcite": 0.6308985132514544,
+            "gypsum": 0.2974963181148748,
+            "hematite": 0.6853448275862069,
+            "pyrite": 0.6944444444444444,
+            "wulfenite": 0.7431906614785992
+          },
+          "test_macro_f1": 0.6102749529751159
+        },
+        "medium": {
+          "per_class_f1": {
+            "azurite": 0.956989247311828,
+            "cerussite": 0.7020785219399538,
+            "malachite": 0.9302325581395349,
+            "pyromorphite": 0.8484848484848485,
+            "smithsonite": 0.6274509803921569
+          },
+          "test_macro_f1": 0.8130472312536643
+        }
+      },
+      "helps_on_validation": false,
+      "test_macro_f1": {
+        "high": 0.5425428610675931,
+        "low": 0.6102749529751159,
+        "medium": 0.8130472312536643
+      },
+      "test_pws": 0.637240590504919,
+      "val_macro_f1": {
+        "high": 0.558377858055999,
+        "low": 0.58627156118195,
+        "medium": 0.8097593095978752
+      },
+      "val_pws": 0.6393710341437521
+    },
+    {
+      "delta_per_class_f1": {
+        "high": {
+          "baryte": -0.021567052031721934,
+          "beryl": -0.014157527417746785,
+          "copper": -0.049326005979922094,
+          "fluorite": 0.0007840189235089889,
+          "quartz": -0.041634024559449534
+        },
+        "low": {
+          "calcite": 0.053726808319532915,
+          "gypsum": 0.019719845746631937,
+          "hematite": 0.008765482509867972,
+          "pyrite": 0.029631330687502344,
+          "wulfenite": 0.02949771542050794
+        },
+        "medium": {
+          "azurite": -0.00279565884360089,
+          "cerussite": -0.006220744025622116,
+          "malachite": 0.006826305463731863,
+          "pyromorphite": 0.016465325819458587,
+          "smithsonite": 0.018684909128037552
+        }
+      },
+      "delta_test_macro_f1": {
+        "high": -0.025180118213066316,
+        "low": 0.028268236536808655,
+        "medium": 0.006592027508401044
+      },
+      "delta_test_pws": -0.004958803546651125,
+      "delta_val_pws": -0.0030286365323273223,
+      "description": "Frozen network; PCA-compressed embeddings + class-balanced logistic regression head",
+      "experiment": "pca_head",
+      "groups": {
+        "high": {
+          "per_class_f1": {
+            "baryte": 0.35271317829457366,
+            "beryl": 0.5152542372881356,
+            "copper": 0.6946564885496184,
+            "fluorite": 0.5976294447910169,
+            "quartz": 0.5432716358179089
+          },
+          "test_macro_f1": 0.5407049969482507
+        },
+        "low": {
+          "per_class_f1": {
+            "calcite": 0.6352485474499677,
+            "gypsum": 0.30428360413589367,
+            "hematite": 0.6838709677419355,
+            "pyrite": 0.6954102920723226,
+            "wulfenite": 0.7431906614785992
+          },
+          "test_macro_f1": 0.6124008145757438
+        },
+        "medium": {
+          "per_class_f1": {
+            "azurite": 0.9544235924932976,
+            "cerussite": 0.6944444444444444,
+            "malachite": 0.9282700421940928,
+            "pyromorphite": 0.8531187122736419,
+            "smithsonite": 0.6271186440677966
+          },
+          "test_macro_f1": 0.8114750870946548
+        }
+      },
+      "helps_on_validation": false,
+      "test_macro_f1": {
+        "high": 0.5407049969482507,
+        "low": 0.6124008145757438,
+        "medium": 0.8114750870946548
+      },
+      "test_pws": 0.6362751875176705,
+      "val_macro_f1": {
+        "high": 0.5577715436350036,
+        "low": 0.5860970273594505,
+        "medium": 0.8110407530903381
+      },
+      "val_pws": 0.6394174032164933
+    }
+  ]
+}

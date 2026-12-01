@@ -1,0 +1,53 @@
+{
+  "cross_group_macro_f1_standard_deviation": 0.11454610811667848,
+  "description": "Frozen network; PCA-compressed embeddings + class-balanced logistic regression head",
+  "experiment": "pca_head",
+  "group_macro_f1": {
+    "high": 0.5407049969482507,
+    "low": 0.6124008145757438,
+    "medium": 0.8114750870946548
+  },
+  "groups_completed": [
+    "high",
+    "medium",
+    "low"
+  ],
+  "model": "efficientnet_b0",
+  "priority_weighted_score": 0.6362751875176705,
+  "seed": 42,
+  "source_results_dir": "/content/mineral-classification/results/preliminary",
+  "variants_test_macro_f1": {
+    "head_no_pca": {
+      "high": 0.5425428610675931,
+      "low": 0.6102749529751159,
+      "medium": 0.8130472312536643
+    },
+    "head_pca": {
+      "high": 0.5407049969482507,
+      "low": 0.6124008145757438,
+      "medium": 0.8114750870946548
+    },
+    "source": {
+      "high": 0.565885115161317,
+      "low": 0.5841325780389351,
+      "medium": 0.8048830595862537
+    }
+  },
+  "variants_val_macro_f1": {
+    "head_no_pca": {
+      "high": 0.558377858055999,
+      "low": 0.58627156118195,
+      "medium": 0.8097593095978752
+    },
+    "head_pca": {
+      "high": 0.5577715436350036,
+      "low": 0.5860970273594505,
+      "medium": 0.8110407530903381
+    },
+    "source": {
+      "high": 0.5751966837583732,
+      "low": 0.5658650915834311,
+      "medium": 0.8055822651764928
+    }
+  }
+}

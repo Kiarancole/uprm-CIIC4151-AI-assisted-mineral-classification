@@ -1,0 +1,765 @@
+{
+  "best_validation_macro_f1": 0.5577715436350036,
+  "classes": [
+    "baryte",
+    "beryl",
+    "copper",
+    "fluorite",
+    "quartz"
+  ],
+  "experiment": "pca_head",
+  "group": "high",
+  "model": "efficientnet_b0",
+  "seed": 42,
+  "selection_rule": "highest validation macro F1; ties -> fewer components, then smaller C",
+  "selection_trials": [
+    {
+      "C": 0.01,
+      "n_components": 8,
+      "val_macro_f1": 0.5560361080314683
+    },
+    {
+      "C": 0.1,
+      "n_components": 8,
+      "val_macro_f1": 0.5560236789718622
+    },
+    {
+      "C": 1.0,
+      "n_components": 8,
+      "val_macro_f1": 0.5560836111179809
+    },
+    {
+      "C": 0.01,
+      "n_components": 16,
+      "val_macro_f1": 0.5545079547508174
+    },
+    {
+      "C": 0.1,
+      "n_components": 16,
+      "val_macro_f1": 0.5550647432681188
+    },
+    {
+      "C": 1.0,
+      "n_components": 16,
+      "val_macro_f1": 0.5525787533049757
+    },
+    {
+      "C": 0.01,
+      "n_components": 32,
+      "val_macro_f1": 0.554864210690288
+    },
+    {
+      "C": 0.1,
+      "n_components": 32,
+      "val_macro_f1": 0.5531225414658497
+    },
+    {
+      "C": 1.0,
+      "n_components": 32,
+      "val_macro_f1": 0.5568258348129788
+    },
+    {
+      "C": 0.01,
+      "n_components": 64,
+      "val_macro_f1": 0.554864210690288
+    },
+    {
+      "C": 0.1,
+      "n_components": 64,
+      "val_macro_f1": 0.5546392250567977
+    },
+    {
+      "C": 1.0,
+      "n_components": 64,
+      "val_macro_f1": 0.5574440806283154
+    },
+    {
+      "C": 0.01,
+      "n_components": 128,
+      "val_macro_f1": 0.554864210690288
+    },
+    {
+      "C": 0.1,
+      "n_components": 128,
+      "val_macro_f1": 0.5556548851351523
+    },
+    {
+      "C": 1.0,
+      "n_components": 128,
+      "val_macro_f1": 0.5577701313648114
+    },
+    {
+      "C": 0.01,
+      "n_components": 256,
+      "val_macro_f1": 0.554864210690288
+    },
+    {
+      "C": 0.1,
+      "n_components": 256,
+      "val_macro_f1": 0.5551182249180477
+    },
+    {
+      "C": 1.0,
+      "n_components": 256,
+      "val_macro_f1": 0.5574462497411687
+    },
+    {
+      "C": 0.01,
+      "n_components": 512,
+      "val_macro_f1": 0.554864210690288
+    },
+    {
+      "C": 0.1,
+      "n_components": 512,
+      "val_macro_f1": 0.555093698013122
+    },
+    {
+      "C": 1.0,
+      "n_components": 512,
+      "val_macro_f1": 0.5577715436350036
+    },
+    {
+      "C": 0.01,
+      "n_components": null,
+      "val_macro_f1": 0.5548820330905847
+    },
+    {
+      "C": 0.1,
+      "n_components": null,
+      "val_macro_f1": 0.5535075987140041
+    },
+    {
+      "C": 1.0,
+      "n_components": null,
+      "val_macro_f1": 0.558377858055999
+    }
+  ],
+  "shared_config": {
+    "data": {
+      "augmentation": {
+        "horizontal_flip_probability": 0.5,
+        "rotation_degrees": 10,
+        "rotation_fill": [
+          124,
+          116,
+          104
+        ],
+        "vertical_flip_probability": 0.5
+      },
+      "batch_size": 16,
+      "cache_pad_color": [
+        124,
+        116,
+        104
+      ],
+      "image_size": 224,
+      "normalization_mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "normalization_std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "num_workers": 2
+    },
+    "evaluation": {
+      "calibration_bins": 10,
+      "latency_samples": 100,
+      "top_k": [
+        1,
+        3
+      ]
+    },
+    "groups": [
+      "high",
+      "medium",
+      "low"
+    ],
+    "models": [
+      "resnet18",
+      "efficientnet_b0",
+      "efficientnet_b3"
+    ],
+    "priority_weights": {
+      "high": 0.5,
+      "low": 0.2,
+      "medium": 0.3
+    },
+    "protocol_version": "1.0",
+    "seed": 42,
+    "selection": {
+      "high_group_minimum_worst_class_recall": 0.7,
+      "pws_tie_margin": 0.02
+    },
+    "success_thresholds": {
+      "cpu_inference_mean_seconds_maximum": 3.0,
+      "cross_group_standard_deviation_maximum": 0.1,
+      "expected_calibration_error_maximum": 0.1,
+      "macro_f1_minimum": 0.8,
+      "per_class_precision_minimum": 0.8,
+      "per_class_recall_minimum": 0.8,
+      "top3_accuracy_minimum": 0.85
+    },
+    "training": {
+      "epochs": 20,
+      "learning_rate": 0.001,
+      "loss": "balanced_cross_entropy",
+      "mixed_precision": true,
+      "optimizer": "adamw",
+      "scheduler": "cosine",
+      "selection_metric": "macro_f1",
+      "weight_decay": 0.0001
+    }
+  },
+  "source_checkpoint_sha256": "b0161bb2c611662b5bc0c794dee6c6f532ca10c6969e001eb8c61be3aee097f5",
+  "source_results_dir": "/content/mineral-classification/results/preliminary",
+  "test_metrics": {
+    "accuracy": 0.535142658315936,
+    "confusion_matrix": [
+      [
+        182,
+        32,
+        23,
+        30,
+        66
+      ],
+      [
+        33,
+        152,
+        4,
+        29,
+        21
+      ],
+      [
+        15,
+        5,
+        182,
+        3,
+        9
+      ],
+      [
+        130,
+        86,
+        33,
+        479,
+        123
+      ],
+      [
+        339,
+        76,
+        68,
+        211,
+        543
+      ]
+    ],
+    "expected_calibration_error": 0.07958304265334562,
+    "macro_f1": 0.5407049969482507,
+    "per_class": {
+      "baryte": {
+        "f1": 0.35271317829457366,
+        "precision": 0.2603719599427754,
+        "recall": 0.5465465465465466,
+        "support": 333
+      },
+      "beryl": {
+        "f1": 0.5152542372881356,
+        "precision": 0.43304843304843305,
+        "recall": 0.6359832635983264,
+        "support": 239
+      },
+      "copper": {
+        "f1": 0.6946564885496184,
+        "precision": 0.5870967741935483,
+        "recall": 0.8504672897196262,
+        "support": 214
+      },
+      "fluorite": {
+        "f1": 0.5976294447910169,
+        "precision": 0.636968085106383,
+        "recall": 0.5628672150411281,
+        "support": 851
+      },
+      "quartz": {
+        "f1": 0.5432716358179089,
+        "precision": 0.7125984251968503,
+        "recall": 0.43896523848019403,
+        "support": 1237
+      }
+    },
+    "top3_accuracy": 0.9342379958246346,
+    "worst_class_recall": 0.43896523848019403
+  },
+  "variants": {
+    "head_no_pca": {
+      "C": 1.0,
+      "n_components": null,
+      "retained_variance": null,
+      "test_metrics": {
+        "accuracy": 0.5372303409881698,
+        "confusion_matrix": [
+          [
+            183,
+            32,
+            24,
+            29,
+            65
+          ],
+          [
+            34,
+            153,
+            4,
+            28,
+            20
+          ],
+          [
+            15,
+            5,
+            182,
+            3,
+            9
+          ],
+          [
+            130,
+            86,
+            32,
+            481,
+            122
+          ],
+          [
+            336,
+            76,
+            68,
+            212,
+            545
+          ]
+        ],
+        "expected_calibration_error": 0.07832810800962818,
+        "macro_f1": 0.5425428610675931,
+        "per_class": {
+          "baryte": {
+            "f1": 0.35499515033947626,
+            "precision": 0.2621776504297994,
+            "recall": 0.5495495495495496,
+            "support": 333
+          },
+          "beryl": {
+            "f1": 0.5177664974619289,
+            "precision": 0.4346590909090909,
+            "recall": 0.6401673640167364,
+            "support": 239
+          },
+          "copper": {
+            "f1": 0.6946564885496184,
+            "precision": 0.5870967741935483,
+            "recall": 0.8504672897196262,
+            "support": 214
+          },
+          "fluorite": {
+            "f1": 0.5997506234413965,
+            "precision": 0.6387782204515272,
+            "recall": 0.5652173913043478,
+            "support": 851
+          },
+          "quartz": {
+            "f1": 0.5455455455455456,
+            "precision": 0.7161629434954008,
+            "recall": 0.44058205335489087,
+            "support": 1237
+          }
+        },
+        "top3_accuracy": 0.9335421016005567,
+        "worst_class_recall": 0.44058205335489087
+      },
+      "val_metrics": {
+        "accuracy": 0.5506944444444445,
+        "confusion_matrix": [
+          [
+            198,
+            27,
+            22,
+            26,
+            58
+          ],
+          [
+            33,
+            159,
+            3,
+            26,
+            22
+          ],
+          [
+            11,
+            3,
+            190,
+            2,
+            8
+          ],
+          [
+            138,
+            105,
+            30,
+            465,
+            114
+          ],
+          [
+            324,
+            87,
+            56,
+            199,
+            574
+          ]
+        ],
+        "expected_calibration_error": 0.061959066322433004,
+        "macro_f1": 0.558377858055999,
+        "per_class": {
+          "baryte": {
+            "f1": 0.3826086956521739,
+            "precision": 0.28125,
+            "recall": 0.5981873111782477,
+            "support": 331
+          },
+          "beryl": {
+            "f1": 0.5096153846153846,
+            "precision": 0.41732283464566927,
+            "recall": 0.654320987654321,
+            "support": 243
+          },
+          "copper": {
+            "f1": 0.7378640776699029,
+            "precision": 0.6312292358803987,
+            "recall": 0.8878504672897196,
+            "support": 214
+          },
+          "fluorite": {
+            "f1": 0.5923566878980892,
+            "precision": 0.6476323119777159,
+            "recall": 0.545774647887324,
+            "support": 852
+          },
+          "quartz": {
+            "f1": 0.5694444444444444,
+            "precision": 0.7396907216494846,
+            "recall": 0.4629032258064516,
+            "support": 1240
+          }
+        },
+        "top3_accuracy": 0.9381944444444444,
+        "worst_class_recall": 0.4629032258064516
+      }
+    },
+    "head_pca": {
+      "C": 1.0,
+      "n_components": 512,
+      "retained_variance": 1.0,
+      "test_metrics": {
+        "accuracy": 0.535142658315936,
+        "confusion_matrix": [
+          [
+            182,
+            32,
+            23,
+            30,
+            66
+          ],
+          [
+            33,
+            152,
+            4,
+            29,
+            21
+          ],
+          [
+            15,
+            5,
+            182,
+            3,
+            9
+          ],
+          [
+            130,
+            86,
+            33,
+            479,
+            123
+          ],
+          [
+            339,
+            76,
+            68,
+            211,
+            543
+          ]
+        ],
+        "expected_calibration_error": 0.07958304265334562,
+        "macro_f1": 0.5407049969482507,
+        "per_class": {
+          "baryte": {
+            "f1": 0.35271317829457366,
+            "precision": 0.2603719599427754,
+            "recall": 0.5465465465465466,
+            "support": 333
+          },
+          "beryl": {
+            "f1": 0.5152542372881356,
+            "precision": 0.43304843304843305,
+            "recall": 0.6359832635983264,
+            "support": 239
+          },
+          "copper": {
+            "f1": 0.6946564885496184,
+            "precision": 0.5870967741935483,
+            "recall": 0.8504672897196262,
+            "support": 214
+          },
+          "fluorite": {
+            "f1": 0.5976294447910169,
+            "precision": 0.636968085106383,
+            "recall": 0.5628672150411281,
+            "support": 851
+          },
+          "quartz": {
+            "f1": 0.5432716358179089,
+            "precision": 0.7125984251968503,
+            "recall": 0.43896523848019403,
+            "support": 1237
+          }
+        },
+        "top3_accuracy": 0.9342379958246346,
+        "worst_class_recall": 0.43896523848019403
+      },
+      "val_metrics": {
+        "accuracy": 0.5493055555555556,
+        "confusion_matrix": [
+          [
+            199,
+            27,
+            21,
+            26,
+            58
+          ],
+          [
+            33,
+            158,
+            3,
+            27,
+            22
+          ],
+          [
+            11,
+            3,
+            190,
+            2,
+            8
+          ],
+          [
+            137,
+            104,
+            30,
+            465,
+            116
+          ],
+          [
+            328,
+            86,
+            56,
+            200,
+            570
+          ]
+        ],
+        "expected_calibration_error": 0.06285765549766144,
+        "macro_f1": 0.5577715436350036,
+        "per_class": {
+          "baryte": {
+            "f1": 0.383060635226179,
+            "precision": 0.2810734463276836,
+            "recall": 0.6012084592145015,
+            "support": 331
+          },
+          "beryl": {
+            "f1": 0.5088566827697263,
+            "precision": 0.41798941798941797,
+            "recall": 0.6502057613168725,
+            "support": 243
+          },
+          "copper": {
+            "f1": 0.7392996108949417,
+            "precision": 0.6333333333333333,
+            "recall": 0.8878504672897196,
+            "support": 214
+          },
+          "fluorite": {
+            "f1": 0.5916030534351145,
+            "precision": 0.6458333333333334,
+            "recall": 0.545774647887324,
+            "support": 852
+          },
+          "quartz": {
+            "f1": 0.5660377358490566,
+            "precision": 0.7364341085271318,
+            "recall": 0.4596774193548387,
+            "support": 1240
+          }
+        },
+        "top3_accuracy": 0.9385416666666667,
+        "worst_class_recall": 0.4596774193548387
+      }
+    },
+    "source": {
+      "test_metrics": {
+        "accuracy": 0.55741127348643,
+        "confusion_matrix": [
+          [
+            195,
+            28,
+            11,
+            29,
+            70
+          ],
+          [
+            33,
+            144,
+            3,
+            31,
+            28
+          ],
+          [
+            23,
+            8,
+            170,
+            3,
+            10
+          ],
+          [
+            136,
+            64,
+            23,
+            473,
+            155
+          ],
+          [
+            322,
+            61,
+            36,
+            198,
+            620
+          ]
+        ],
+        "expected_calibration_error": 0.027441839618363013,
+        "macro_f1": 0.565885115161317,
+        "per_class": {
+          "baryte": {
+            "f1": 0.3742802303262956,
+            "precision": 0.2750352609308886,
+            "recall": 0.5855855855855856,
+            "support": 333
+          },
+          "beryl": {
+            "f1": 0.5294117647058824,
+            "precision": 0.4721311475409836,
+            "recall": 0.602510460251046,
+            "support": 239
+          },
+          "copper": {
+            "f1": 0.7439824945295405,
+            "precision": 0.6995884773662552,
+            "recall": 0.794392523364486,
+            "support": 214
+          },
+          "fluorite": {
+            "f1": 0.5968454258675079,
+            "precision": 0.6444141689373297,
+            "recall": 0.5558166862514688,
+            "support": 851
+          },
+          "quartz": {
+            "f1": 0.5849056603773585,
+            "precision": 0.7021517553793885,
+            "recall": 0.5012126111560227,
+            "support": 1237
+          }
+        },
+        "top3_accuracy": 0.9370215727209464,
+        "worst_class_recall": 0.5012126111560227
+      },
+      "val_metrics": {
+        "accuracy": 0.5621527777777777,
+        "confusion_matrix": [
+          [
+            205,
+            20,
+            9,
+            22,
+            75
+          ],
+          [
+            31,
+            153,
+            3,
+            24,
+            32
+          ],
+          [
+            22,
+            2,
+            174,
+            5,
+            11
+          ],
+          [
+            139,
+            78,
+            21,
+            462,
+            152
+          ],
+          [
+            317,
+            70,
+            34,
+            194,
+            625
+          ]
+        ],
+        "expected_calibration_error": 0.030069223395314492,
+        "macro_f1": 0.5751966837583732,
+        "per_class": {
+          "baryte": {
+            "f1": 0.3923444976076555,
+            "precision": 0.28711484593837533,
+            "recall": 0.6193353474320241,
+            "support": 331
+          },
+          "beryl": {
+            "f1": 0.5406360424028268,
+            "precision": 0.47368421052631576,
+            "recall": 0.6296296296296297,
+            "support": 243
+          },
+          "copper": {
+            "f1": 0.7648351648351648,
+            "precision": 0.7219917012448133,
+            "recall": 0.8130841121495327,
+            "support": 214
+          },
+          "fluorite": {
+            "f1": 0.5926876202694035,
+            "precision": 0.6534653465346535,
+            "recall": 0.5422535211267606,
+            "support": 852
+          },
+          "quartz": {
+            "f1": 0.585480093676815,
+            "precision": 0.6983240223463687,
+            "recall": 0.5040322580645161,
+            "support": 1240
+          }
+        },
+        "top3_accuracy": 0.9416666666666667,
+        "worst_class_recall": 0.5040322580645161
+      }
+    }
+  }
+}
