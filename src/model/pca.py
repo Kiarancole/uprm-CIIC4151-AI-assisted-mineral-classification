@@ -1,4 +1,4 @@
-"""PCA helpers used these by:
+"""PCA helpers used by:
 
 1. PCA diagnostic: project the model's 1280-number image summaries (embeddings)
    to a few principal components to see which minerals overlap.
@@ -32,8 +32,6 @@ def rgb_pca_statistics(pixels: np.ndarray) -> dict[str, list]:
 
     Pixels must be in the [0, 1] range, matching torchvision's ToTensor output.
     `standard_deviations` are the square roots of the covariance eigenvalues.
-    This follows the widely used "Lighting" convention for [0, 1] images, where
-    the random shift is eigenvectors @ (alpha * standard_deviations).
     """
     pixels = np.asarray(pixels, dtype=np.float64)
     if pixels.ndim != 2 or pixels.shape[1] != 3:
