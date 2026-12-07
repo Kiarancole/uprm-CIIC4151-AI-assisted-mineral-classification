@@ -103,7 +103,70 @@ def prepare_group_cache(
     return group_root, group_meta
 
 
-def build_transforms(config: dict[str, Any]) -> tuple[transforms.Compose, transforms.Compose]:
+class PCALighting:
+    """"Fancy PCA" color augmentation (Krizhevsky et al., 2012).
+
+    Each call draws three random numbers and shifts every pixel of the image by
+    the same RGB offset along the dataset's principal color directions. This
+    imitates the same specimen photographed under slightly different lighting
+    or white balance. It runs after ToTensor, so pixels are in [0, 1].
+    """
+
+    def __init__(self, alpha_std: float, statistics: dict[str, Any]):
+        self.alpha_std = float(alpha_std)
+        self.eigenvectors = torch.tensor(statistics["eigenvectors"], dtype=torch.float32)
+        self.deviations = torch.tensor(statistics["standard_deviations"], dtype=torch.float32)
+
+    def __call__(self, image: torch.Tensor) -> torch.Tensor:
+        if self.alpha_std <= 0:
+            return image
+        # torch's generator is seeded per DataLoader worker, so this stays
+        # reproducible with the trainer's seeded loaders.
+        alphas = torch.randn(3) * self.alpha_std
+        shift = self.eigenvectors @ (alphas * self.deviations)
+        return (image + shift.view(3, 1, 1)).clamp(0.0, 1.0)
+
+    def __repr__(self) -> str:
+        return f"{self.__class__.__name__}(alpha_std={self.alpha_std})"
+
+
+def compute_color_pca(
+    train_root: Path,
+    pad_color: list[int],
+    sample_images: int,
+    pixels_per_image: int,
+    seed: int,
+) -> dict[str, Any]:
+    """Estimate the principal RGB directions from a seeded sample of training images.
+
+    Only the training split is used, so no validation or test information leaks
+    into the augmentation. Letterbox padding pixels are excluded.
+    """
+    from PIL import Image
+
+    from .pca import non_padding_pixels, rgb_pca_statistics
+
+    # Sorted paths plus a fixed seed make the sample identical on every run.
+    paths = sorted(path for path, _ in datasets.ImageFolder(train_root).samples)
+    rng = np.random.default_rng(seed)
+    chosen = rng.choice(len(paths), size=min(sample_images, len(paths)), replace=False)
+    collected = []
+    for index in sorted(chosen):
+        with Image.open(paths[index]) as image:
+            pixels = non_padding_pixels(np.asarray(image.convert("RGB")), pad_color)
+        if len(pixels) == 0:
+            continue
+        take = rng.choice(len(pixels), size=min(pixels_per_image, len(pixels)), replace=False)
+        collected.append(pixels[take])
+    statistics = rgb_pca_statistics(np.concatenate(collected).astype(np.float64) / 255.0)
+    statistics["images_sampled"] = len(collected)
+    return statistics
+
+
+def build_transforms(
+    config: dict[str, Any],
+    color_statistics: dict[str, Any] | None = None,
+) -> tuple[transforms.Compose, transforms.Compose]:
     data_config = config["data"]
     augmentation = data_config["augmentation"]
     # Normalization rescales color channels to a stable numeric range. Using the
@@ -113,6 +176,11 @@ def build_transforms(config: dict[str, Any]) -> tuple[transforms.Compose, transf
         mean=data_config["normalization_mean"],
         std=data_config["normalization_std"],
     )
+    # Optional experiment: PCA color augmentation. The preliminary config has no
+    # "pca_color" entry, so baseline runs are unchanged.
+    color_steps = []
+    if color_statistics is not None:
+        color_steps.append(PCALighting(augmentation["pca_color"]["alpha_std"], color_statistics))
     # Random augmentation is training-only. Validation and test images must stay
     # unchanged so every model is measured on the same inputs.
     train_transform = transforms.Compose(
@@ -125,6 +193,7 @@ def build_transforms(config: dict[str, Any]) -> tuple[transforms.Compose, transf
                 fill=tuple(augmentation["rotation_fill"]),
             ),
             transforms.ToTensor(),
+            *color_steps,
             normalize,
         ]
     )
@@ -137,7 +206,24 @@ def build_dataloaders(
     group_meta: dict[str, Any],
     config: dict[str, Any],
 ) -> tuple[dict[str, DataLoader], list[str], torch.Tensor]:
-    train_transform, evaluation_transform = build_transforms(config)
+    color_statistics = None
+    pca_color = config["data"]["augmentation"].get("pca_color")
+    if pca_color:
+        color_statistics = compute_color_pca(
+            group_root / "train",
+            list(config["data"]["cache_pad_color"]),
+            sample_images=int(pca_color["sample_images"]),
+            pixels_per_image=int(pca_color["pixels_per_image"]),
+            seed=int(config["seed"]),
+        )
+        # Kept on the config copy so the trainer's summary.json records the
+        # exact color directions this run used.
+        pca_color["computed_statistics"] = {
+            key: color_statistics[key]
+            for key in ("eigenvectors", "standard_deviations", "explained_variance_ratio", "images_sampled")
+        }
+        print(f"PCA color statistics: {pca_color['computed_statistics']}")
+    train_transform, evaluation_transform = build_transforms(config, color_statistics)
     # ImageFolder infers labels from the directory layout:
     # <group>/<split>/<mineral-name>/<image>.jpg
     datasets_by_split = {

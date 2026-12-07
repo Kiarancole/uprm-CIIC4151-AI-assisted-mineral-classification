@@ -1,0 +1,765 @@
+{
+  "best_validation_macro_f1": 0.5860970273594505,
+  "classes": [
+    "calcite",
+    "gypsum",
+    "hematite",
+    "pyrite",
+    "wulfenite"
+  ],
+  "experiment": "pca_head",
+  "group": "low",
+  "model": "efficientnet_b0",
+  "seed": 42,
+  "selection_rule": "highest validation macro F1; ties -> fewer components, then smaller C",
+  "selection_trials": [
+    {
+      "C": 0.01,
+      "n_components": 8,
+      "val_macro_f1": 0.5799578674719005
+    },
+    {
+      "C": 0.1,
+      "n_components": 8,
+      "val_macro_f1": 0.578746133494312
+    },
+    {
+      "C": 1.0,
+      "n_components": 8,
+      "val_macro_f1": 0.5795182578283603
+    },
+    {
+      "C": 0.01,
+      "n_components": 16,
+      "val_macro_f1": 0.5790104837259212
+    },
+    {
+      "C": 0.1,
+      "n_components": 16,
+      "val_macro_f1": 0.5753301236920906
+    },
+    {
+      "C": 1.0,
+      "n_components": 16,
+      "val_macro_f1": 0.5828802813789099
+    },
+    {
+      "C": 0.01,
+      "n_components": 32,
+      "val_macro_f1": 0.5790104837259212
+    },
+    {
+      "C": 0.1,
+      "n_components": 32,
+      "val_macro_f1": 0.5761938585485931
+    },
+    {
+      "C": 1.0,
+      "n_components": 32,
+      "val_macro_f1": 0.5769278377731076
+    },
+    {
+      "C": 0.01,
+      "n_components": 64,
+      "val_macro_f1": 0.5787407811425787
+    },
+    {
+      "C": 0.1,
+      "n_components": 64,
+      "val_macro_f1": 0.5754044415377996
+    },
+    {
+      "C": 1.0,
+      "n_components": 64,
+      "val_macro_f1": 0.5856899175255099
+    },
+    {
+      "C": 0.01,
+      "n_components": 128,
+      "val_macro_f1": 0.5787407811425787
+    },
+    {
+      "C": 0.1,
+      "n_components": 128,
+      "val_macro_f1": 0.575431470333084
+    },
+    {
+      "C": 1.0,
+      "n_components": 128,
+      "val_macro_f1": 0.5855021146654507
+    },
+    {
+      "C": 0.01,
+      "n_components": 256,
+      "val_macro_f1": 0.5786399071828485
+    },
+    {
+      "C": 0.1,
+      "n_components": 256,
+      "val_macro_f1": 0.5756995397938873
+    },
+    {
+      "C": 1.0,
+      "n_components": 256,
+      "val_macro_f1": 0.586083904867678
+    },
+    {
+      "C": 0.01,
+      "n_components": 512,
+      "val_macro_f1": 0.5790104837259212
+    },
+    {
+      "C": 0.1,
+      "n_components": 512,
+      "val_macro_f1": 0.575431470333084
+    },
+    {
+      "C": 1.0,
+      "n_components": 512,
+      "val_macro_f1": 0.5860970273594505
+    },
+    {
+      "C": 0.01,
+      "n_components": null,
+      "val_macro_f1": 0.5787407811425787
+    },
+    {
+      "C": 0.1,
+      "n_components": null,
+      "val_macro_f1": 0.5771439723520683
+    },
+    {
+      "C": 1.0,
+      "n_components": null,
+      "val_macro_f1": 0.58627156118195
+    }
+  ],
+  "shared_config": {
+    "data": {
+      "augmentation": {
+        "horizontal_flip_probability": 0.5,
+        "rotation_degrees": 10,
+        "rotation_fill": [
+          124,
+          116,
+          104
+        ],
+        "vertical_flip_probability": 0.5
+      },
+      "batch_size": 16,
+      "cache_pad_color": [
+        124,
+        116,
+        104
+      ],
+      "image_size": 224,
+      "normalization_mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "normalization_std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "num_workers": 2
+    },
+    "evaluation": {
+      "calibration_bins": 10,
+      "latency_samples": 100,
+      "top_k": [
+        1,
+        3
+      ]
+    },
+    "groups": [
+      "high",
+      "medium",
+      "low"
+    ],
+    "models": [
+      "resnet18",
+      "efficientnet_b0",
+      "efficientnet_b3"
+    ],
+    "priority_weights": {
+      "high": 0.5,
+      "low": 0.2,
+      "medium": 0.3
+    },
+    "protocol_version": "1.0",
+    "seed": 42,
+    "selection": {
+      "high_group_minimum_worst_class_recall": 0.7,
+      "pws_tie_margin": 0.02
+    },
+    "success_thresholds": {
+      "cpu_inference_mean_seconds_maximum": 3.0,
+      "cross_group_standard_deviation_maximum": 0.1,
+      "expected_calibration_error_maximum": 0.1,
+      "macro_f1_minimum": 0.8,
+      "per_class_precision_minimum": 0.8,
+      "per_class_recall_minimum": 0.8,
+      "top3_accuracy_minimum": 0.85
+    },
+    "training": {
+      "epochs": 20,
+      "learning_rate": 0.001,
+      "loss": "balanced_cross_entropy",
+      "mixed_precision": true,
+      "optimizer": "adamw",
+      "scheduler": "cosine",
+      "selection_metric": "macro_f1",
+      "weight_decay": 0.0001
+    }
+  },
+  "source_checkpoint_sha256": "cf4d11c643bdfc535056c7149a8bd1997635d918731f7b03261f113cf8f87f14",
+  "source_results_dir": "/content/mineral-classification/results/preliminary",
+  "test_metrics": {
+    "accuracy": 0.609072375127421,
+    "confusion_matrix": [
+      [
+        492,
+        318,
+        47,
+        72,
+        60
+      ],
+      [
+        51,
+        103,
+        14,
+        20,
+        15
+      ],
+      [
+        1,
+        14,
+        159,
+        15,
+        3
+      ],
+      [
+        11,
+        25,
+        47,
+        250,
+        17
+      ],
+      [
+        5,
+        14,
+        6,
+        12,
+        191
+      ]
+    ],
+    "expected_calibration_error": 0.06125298328918817,
+    "macro_f1": 0.6124008145757438,
+    "per_class": {
+      "calcite": {
+        "f1": 0.6352485474499677,
+        "precision": 0.8785714285714286,
+        "recall": 0.4974721941354904,
+        "support": 989
+      },
+      "gypsum": {
+        "f1": 0.30428360413589367,
+        "precision": 0.21729957805907174,
+        "recall": 0.5073891625615764,
+        "support": 203
+      },
+      "hematite": {
+        "f1": 0.6838709677419355,
+        "precision": 0.5824175824175825,
+        "recall": 0.828125,
+        "support": 192
+      },
+      "pyrite": {
+        "f1": 0.6954102920723226,
+        "precision": 0.6775067750677507,
+        "recall": 0.7142857142857143,
+        "support": 350
+      },
+      "wulfenite": {
+        "f1": 0.7431906614785992,
+        "precision": 0.6678321678321678,
+        "recall": 0.8377192982456141,
+        "support": 228
+      }
+    },
+    "top3_accuracy": 0.9439347604485219,
+    "worst_class_recall": 0.4974721941354904
+  },
+  "variants": {
+    "head_no_pca": {
+      "C": 1.0,
+      "n_components": null,
+      "retained_variance": null,
+      "test_metrics": {
+        "accuracy": 0.6060142711518859,
+        "confusion_matrix": [
+          [
+            488,
+            322,
+            46,
+            73,
+            60
+          ],
+          [
+            53,
+            101,
+            14,
+            20,
+            15
+          ],
+          [
+            1,
+            14,
+            159,
+            15,
+            3
+          ],
+          [
+            11,
+            25,
+            47,
+            250,
+            17
+          ],
+          [
+            5,
+            14,
+            6,
+            12,
+            191
+          ]
+        ],
+        "expected_calibration_error": 0.06414211849594405,
+        "macro_f1": 0.6102749529751159,
+        "per_class": {
+          "calcite": {
+            "f1": 0.6308985132514544,
+            "precision": 0.8745519713261649,
+            "recall": 0.49342770475227504,
+            "support": 989
+          },
+          "gypsum": {
+            "f1": 0.2974963181148748,
+            "precision": 0.21218487394957983,
+            "recall": 0.4975369458128079,
+            "support": 203
+          },
+          "hematite": {
+            "f1": 0.6853448275862069,
+            "precision": 0.5845588235294118,
+            "recall": 0.828125,
+            "support": 192
+          },
+          "pyrite": {
+            "f1": 0.6944444444444444,
+            "precision": 0.6756756756756757,
+            "recall": 0.7142857142857143,
+            "support": 350
+          },
+          "wulfenite": {
+            "f1": 0.7431906614785992,
+            "precision": 0.6678321678321678,
+            "recall": 0.8377192982456141,
+            "support": 228
+          }
+        },
+        "top3_accuracy": 0.9418960244648318,
+        "worst_class_recall": 0.49342770475227504
+      },
+      "val_metrics": {
+        "accuracy": 0.5842293906810035,
+        "confusion_matrix": [
+          [
+            462,
+            317,
+            50,
+            78,
+            73
+          ],
+          [
+            55,
+            97,
+            12,
+            21,
+            16
+          ],
+          [
+            3,
+            16,
+            142,
+            24,
+            7
+          ],
+          [
+            11,
+            30,
+            46,
+            249,
+            14
+          ],
+          [
+            4,
+            21,
+            3,
+            11,
+            191
+          ]
+        ],
+        "expected_calibration_error": 0.09007197221513803,
+        "macro_f1": 0.58627156118195,
+        "per_class": {
+          "calcite": {
+            "f1": 0.6099009900990099,
+            "precision": 0.8635514018691589,
+            "recall": 0.4714285714285714,
+            "support": 980
+          },
+          "gypsum": {
+            "f1": 0.2844574780058651,
+            "precision": 0.20166320166320167,
+            "recall": 0.48258706467661694,
+            "support": 201
+          },
+          "hematite": {
+            "f1": 0.6382022471910113,
+            "precision": 0.5612648221343873,
+            "recall": 0.7395833333333334,
+            "support": 192
+          },
+          "pyrite": {
+            "f1": 0.679399727148704,
+            "precision": 0.6501305483028721,
+            "recall": 0.7114285714285714,
+            "support": 350
+          },
+          "wulfenite": {
+            "f1": 0.71939736346516,
+            "precision": 0.6345514950166113,
+            "recall": 0.8304347826086956,
+            "support": 230
+          }
+        },
+        "top3_accuracy": 0.9411162314388121,
+        "worst_class_recall": 0.4714285714285714
+      }
+    },
+    "head_pca": {
+      "C": 1.0,
+      "n_components": 512,
+      "retained_variance": 0.9999999403953552,
+      "test_metrics": {
+        "accuracy": 0.609072375127421,
+        "confusion_matrix": [
+          [
+            492,
+            318,
+            47,
+            72,
+            60
+          ],
+          [
+            51,
+            103,
+            14,
+            20,
+            15
+          ],
+          [
+            1,
+            14,
+            159,
+            15,
+            3
+          ],
+          [
+            11,
+            25,
+            47,
+            250,
+            17
+          ],
+          [
+            5,
+            14,
+            6,
+            12,
+            191
+          ]
+        ],
+        "expected_calibration_error": 0.06125298328918817,
+        "macro_f1": 0.6124008145757438,
+        "per_class": {
+          "calcite": {
+            "f1": 0.6352485474499677,
+            "precision": 0.8785714285714286,
+            "recall": 0.4974721941354904,
+            "support": 989
+          },
+          "gypsum": {
+            "f1": 0.30428360413589367,
+            "precision": 0.21729957805907174,
+            "recall": 0.5073891625615764,
+            "support": 203
+          },
+          "hematite": {
+            "f1": 0.6838709677419355,
+            "precision": 0.5824175824175825,
+            "recall": 0.828125,
+            "support": 192
+          },
+          "pyrite": {
+            "f1": 0.6954102920723226,
+            "precision": 0.6775067750677507,
+            "recall": 0.7142857142857143,
+            "support": 350
+          },
+          "wulfenite": {
+            "f1": 0.7431906614785992,
+            "precision": 0.6678321678321678,
+            "recall": 0.8377192982456141,
+            "support": 228
+          }
+        },
+        "top3_accuracy": 0.9439347604485219,
+        "worst_class_recall": 0.4974721941354904
+      },
+      "val_metrics": {
+        "accuracy": 0.5847414234511009,
+        "confusion_matrix": [
+          [
+            464,
+            314,
+            50,
+            79,
+            73
+          ],
+          [
+            56,
+            96,
+            12,
+            21,
+            16
+          ],
+          [
+            3,
+            16,
+            142,
+            24,
+            7
+          ],
+          [
+            11,
+            30,
+            45,
+            250,
+            14
+          ],
+          [
+            4,
+            21,
+            3,
+            12,
+            190
+          ]
+        ],
+        "expected_calibration_error": 0.09017453198417544,
+        "macro_f1": 0.5860970273594505,
+        "per_class": {
+          "calcite": {
+            "f1": 0.61133069828722,
+            "precision": 0.862453531598513,
+            "recall": 0.47346938775510206,
+            "support": 980
+          },
+          "gypsum": {
+            "f1": 0.2831858407079646,
+            "precision": 0.20125786163522014,
+            "recall": 0.47761194029850745,
+            "support": 201
+          },
+          "hematite": {
+            "f1": 0.6396396396396397,
+            "precision": 0.5634920634920635,
+            "recall": 0.7395833333333334,
+            "support": 192
+          },
+          "pyrite": {
+            "f1": 0.6793478260869565,
+            "precision": 0.6476683937823834,
+            "recall": 0.7142857142857143,
+            "support": 350
+          },
+          "wulfenite": {
+            "f1": 0.7169811320754716,
+            "precision": 0.6333333333333333,
+            "recall": 0.8260869565217391,
+            "support": 230
+          }
+        },
+        "top3_accuracy": 0.9406041986687148,
+        "worst_class_recall": 0.47346938775510206
+      }
+    },
+    "source": {
+      "test_metrics": {
+        "accuracy": 0.5688073394495413,
+        "confusion_matrix": [
+          [
+            428,
+            373,
+            50,
+            84,
+            54
+          ],
+          [
+            43,
+            106,
+            15,
+            21,
+            18
+          ],
+          [
+            0,
+            14,
+            160,
+            16,
+            2
+          ],
+          [
+            8,
+            34,
+            50,
+            250,
+            8
+          ],
+          [
+            4,
+            15,
+            7,
+            30,
+            172
+          ]
+        ],
+        "expected_calibration_error": 0.07873711166272347,
+        "macro_f1": 0.5841325780389351,
+        "per_class": {
+          "calcite": {
+            "f1": 0.5815217391304348,
+            "precision": 0.8861283643892339,
+            "recall": 0.4327603640040445,
+            "support": 989
+          },
+          "gypsum": {
+            "f1": 0.28456375838926173,
+            "precision": 0.19557195571955718,
+            "recall": 0.5221674876847291,
+            "support": 203
+          },
+          "hematite": {
+            "f1": 0.6751054852320675,
+            "precision": 0.5673758865248227,
+            "recall": 0.8333333333333334,
+            "support": 192
+          },
+          "pyrite": {
+            "f1": 0.6657789613848203,
+            "precision": 0.6234413965087282,
+            "recall": 0.7142857142857143,
+            "support": 350
+          },
+          "wulfenite": {
+            "f1": 0.7136929460580913,
+            "precision": 0.6771653543307087,
+            "recall": 0.7543859649122807,
+            "support": 228
+          }
+        },
+        "top3_accuracy": 0.9403669724770642,
+        "worst_class_recall": 0.4327603640040445
+      },
+      "val_metrics": {
+        "accuracy": 0.55094726062468,
+        "confusion_matrix": [
+          [
+            402,
+            368,
+            50,
+            90,
+            70
+          ],
+          [
+            42,
+            108,
+            15,
+            26,
+            10
+          ],
+          [
+            1,
+            20,
+            141,
+            23,
+            7
+          ],
+          [
+            8,
+            36,
+            52,
+            246,
+            8
+          ],
+          [
+            4,
+            24,
+            3,
+            20,
+            179
+          ]
+        ],
+        "expected_calibration_error": 0.09266668028496065,
+        "macro_f1": 0.5658650915834311,
+        "per_class": {
+          "calcite": {
+            "f1": 0.5594989561586639,
+            "precision": 0.8796498905908097,
+            "recall": 0.41020408163265304,
+            "support": 980
+          },
+          "gypsum": {
+            "f1": 0.285336856010568,
+            "precision": 0.19424460431654678,
+            "recall": 0.5373134328358209,
+            "support": 201
+          },
+          "hematite": {
+            "f1": 0.6225165562913907,
+            "precision": 0.5402298850574713,
+            "recall": 0.734375,
+            "support": 192
+          },
+          "pyrite": {
+            "f1": 0.6516556291390728,
+            "precision": 0.6074074074074074,
+            "recall": 0.7028571428571428,
+            "support": 350
+          },
+          "wulfenite": {
+            "f1": 0.7103174603174603,
+            "precision": 0.6532846715328468,
+            "recall": 0.7782608695652173,
+            "support": 230
+          }
+        },
+        "top3_accuracy": 0.9359959037378393,
+        "worst_class_recall": 0.41020408163265304
+      }
+    }
+  }
+}
