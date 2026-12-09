@@ -145,6 +145,41 @@ def main() -> None:
             for mineral in SUPPORTED_MINERALS:
                 st.write(f"- {mineral}")
 
+    classify_tab, about_tab = st.tabs(
+        ["Classify a Mineral", "About the Project"]
+    )
+
+    with about_tab:
+        st.header("About the Project")
+        st.markdown(
+            """
+            **AI-Assisted Mineral Identification** is a software engineering capstone project 
+            at the University of Puerto Rico at Mayagüez that explores how computer vision 
+            can support mineral identification from photographs. Because different minerals 
+            can look alike—and the same mineral can look different depending on lighting, angle, 
+            or specimen variation—we trained a convolutional neural network to learn visual patterns 
+            across labeled images. The application uses those patterns to suggest the most likely 
+            mineral among the 15 supported classes and reports a confidence score to help users interpret the prediction.
+
+            **How We Built It:** We used TorchVision’s image transforms and model architectures to train and evaluate three classifiers with PyTorch in Google Colab. 
+            Based on this comparison, we selected EfficientNet-B0 for its balance of classification performance and computational cost. 
+            We built the web interface with Streamlit and designed it to send uploaded images to a FastAPI prediction service, which runs the model on the server and returns the result to the user.
+
+            **Limitations:** Minerals can look alike, and lighting can change
+            how they appear in a photo. Use the prediction as a starting
+            point, not as a substitute for physical tests or expert identification.
+
+            **Team:** Kiara Pérez Rivera, Jorge Rivera González, and Cruz Díaz Rivera
+
+            **Advisor:** Dr. Venkataramani Kumar
+            """
+        )
+
+    with classify_tab:
+        render_classifier()
+
+
+def render_classifier() -> None:
     st.subheader("Classify a mineral")
     uploaded_file = st.file_uploader(
         "Choose a JPG or PNG image",
