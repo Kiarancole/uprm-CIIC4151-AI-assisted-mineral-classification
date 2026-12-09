@@ -1,0 +1,197 @@
+{
+  "classes": [
+    "azurite",
+    "cerussite",
+    "malachite",
+    "pyromorphite",
+    "smithsonite"
+  ],
+  "components_for_variance": {
+    "0.80": 1,
+    "0.90": 2,
+    "0.95": 3,
+    "0.99": 5
+  },
+  "embedding_size": 1280,
+  "experiment": "pca_diagnostic",
+  "explained_variance_ratio_first_20": [
+    0.8517427444458008,
+    0.06099974364042282,
+    0.04554639756679535,
+    0.02549869753420353,
+    0.008226700127124786,
+    0.007031550630927086,
+    0.0002151520602637902,
+    8.16324827610515e-05,
+    7.062496297294274e-05,
+    6.378867692546919e-05,
+    5.4795767937321216e-05,
+    4.6564276999561116e-05,
+    3.716715218615718e-05,
+    3.378719338797964e-05,
+    3.177752296323888e-05,
+    2.6522222469793633e-05,
+    2.4069713617791422e-05,
+    2.2360241928254254e-05,
+    1.9961809812230058e-05,
+    1.7088616004912183e-05
+  ],
+  "figures": [
+    "pca_scatter_val.png",
+    "pca_cumulative_variance.png"
+  ],
+  "group": "medium",
+  "model": "efficientnet_b0",
+  "overlap_measured_in_components": 50,
+  "seed": 42,
+  "separability_val": {
+    "centroid_distance_matrix": [
+      [
+        0.0,
+        18.934932708740234,
+        24.094575881958008,
+        38.03090286254883,
+        20.880020141601562
+      ],
+      [
+        18.934932708740234,
+        0.0,
+        18.593236923217773,
+        36.9189338684082,
+        6.217419147491455
+      ],
+      [
+        24.094575881958008,
+        18.593236923217773,
+        0.0,
+        35.49298095703125,
+        16.207857131958008
+      ],
+      [
+        38.03090286254883,
+        36.9189338684082,
+        35.49298095703125,
+        0.0,
+        36.691307067871094
+      ],
+      [
+        20.880020141601562,
+        6.217419147491455,
+        16.207857131958008,
+        36.691307067871094,
+        0.0
+      ]
+    ],
+    "mean_neighbor_purity": 0.7427249860589438,
+    "n_neighbors": 10,
+    "per_class": {
+      "azurite": {
+        "most_overlapping_class": "cerussite",
+        "neighbor_purity": 0.948936170212766,
+        "neighbor_share_by_class": {
+          "azurite": 0.948936170212766,
+          "cerussite": 0.02872340425531915,
+          "malachite": 0.005851063829787234,
+          "pyromorphite": 0.009042553191489361,
+          "smithsonite": 0.007446808510638298
+        },
+        "overlap_share": 0.02872340425531915
+      },
+      "cerussite": {
+        "most_overlapping_class": "smithsonite",
+        "neighbor_purity": 0.5848780487804878,
+        "neighbor_share_by_class": {
+          "azurite": 0.03170731707317073,
+          "cerussite": 0.5848780487804878,
+          "malachite": 0.03463414634146342,
+          "pyromorphite": 0.12048780487804878,
+          "smithsonite": 0.22829268292682928
+        },
+        "overlap_share": 0.22829268292682928
+      },
+      "malachite": {
+        "most_overlapping_class": "smithsonite",
+        "neighbor_purity": 0.8789256198347107,
+        "neighbor_share_by_class": {
+          "azurite": 0.011983471074380166,
+          "cerussite": 0.021900826446280993,
+          "malachite": 0.8789256198347107,
+          "pyromorphite": 0.03347107438016529,
+          "smithsonite": 0.05371900826446281
+        },
+        "overlap_share": 0.05371900826446281
+      },
+      "pyromorphite": {
+        "most_overlapping_class": "cerussite",
+        "neighbor_purity": 0.7768627450980392,
+        "neighbor_share_by_class": {
+          "azurite": 0.006666666666666667,
+          "cerussite": 0.10313725490196078,
+          "malachite": 0.027058823529411764,
+          "pyromorphite": 0.7768627450980392,
+          "smithsonite": 0.08627450980392157
+        },
+        "overlap_share": 0.10313725490196078
+      },
+      "smithsonite": {
+        "most_overlapping_class": "cerussite",
+        "neighbor_purity": 0.524022346368715,
+        "neighbor_share_by_class": {
+          "azurite": 0.0011173184357541898,
+          "cerussite": 0.2620111731843575,
+          "malachite": 0.05027932960893855,
+          "pyromorphite": 0.16256983240223463,
+          "smithsonite": 0.524022346368715
+        },
+        "overlap_share": 0.2620111731843575
+      }
+    }
+  },
+  "source_checkpoint_sha256": "d59d324e4eda254d7ae61774565e6286260e598b776a0aae802e4a3130de1a0c",
+  "source_macro_f1_recomputation_difference": 0.0,
+  "source_results_dir": "/content/mineral-classification/results/preliminary",
+  "source_test_confusion_matrix": [
+    [
+      179,
+      7,
+      0,
+      0,
+      1
+    ],
+    [
+      2,
+      158,
+      2,
+      14,
+      28
+    ],
+    [
+      2,
+      9,
+      217,
+      6,
+      7
+    ],
+    [
+      1,
+      23,
+      4,
+      210,
+      16
+    ],
+    [
+      3,
+      50,
+      7,
+      18,
+      101
+    ]
+  ],
+  "source_test_per_class_f1": {
+    "azurite": 0.9572192513368984,
+    "cerussite": 0.7006651884700665,
+    "malachite": 0.921443736730361,
+    "pyromorphite": 0.8366533864541833,
+    "smithsonite": 0.608433734939759
+  }
+}

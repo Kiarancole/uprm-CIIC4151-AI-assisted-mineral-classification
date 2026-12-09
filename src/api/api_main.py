@@ -35,5 +35,9 @@ async def root():
 
 @app.post("/predict")
 def predict(mineral: MineralImage):
+<<<<<<< HEAD
     return model_obj.predict_mineral(mineral)
 
+=======
+    return model_obj.predict_mineral(mineral)
+>>>>>>> 416e582e7ea73141e5ac59ac84308c35c431d233

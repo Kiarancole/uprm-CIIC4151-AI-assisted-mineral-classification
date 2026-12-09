@@ -1,0 +1,71 @@
+{
+  "archive": {
+    "zip": "all15_224.zip",
+    "index": "all15_224_index.csv",
+    "n_images": 47697,
+    "zip_bytes": 1083538327,
+    "zip_sha256": "8f09046c923ac3b1d85abfb2ef1214f040ad4bd13efe1d101c120d313572c22b",
+    "counts": {
+      "train": 33389,
+      "test": 7157,
+      "val": 7151
+    }
+  },
+  "labels": {
+    "azurite": 0,
+    "baryte": 1,
+    "beryl": 2,
+    "calcite": 3,
+    "cerussite": 4,
+    "copper": 5,
+    "fluorite": 6,
+    "gypsum": 7,
+    "hematite": 8,
+    "malachite": 9,
+    "pyrite": 10,
+    "pyromorphite": 11,
+    "quartz": 12,
+    "smithsonite": 13,
+    "wulfenite": 14
+  },
+  "groups": {
+    "high": [
+      "baryte",
+      "beryl",
+      "copper",
+      "fluorite",
+      "quartz"
+    ],
+    "medium": [
+      "azurite",
+      "malachite",
+      "smithsonite",
+      "cerussite",
+      "pyromorphite"
+    ],
+    "low": [
+      "wulfenite",
+      "calcite",
+      "gypsum",
+      "hematite",
+      "pyrite"
+    ]
+  },
+  "splits_dir": "splits",
+  "splits_csv_sha256": "48bae7c58d36a20a6448497d46acb36f18e363411e3e8903b8567859d033f9a6",
+  "img_size": 224,
+  "pad_color": [
+    124,
+    116,
+    104
+  ],
+  "resize": "letterbox: EXIF rotate, long side to IMG_SIZE (bicubic), centered, pad with pad_color",
+  "jpeg_quality": 95,
+  "jpeg_subsampling": "4:4:4",
+  "updated_utc": "2026-12-09T06:57:22+00:00",
+  "versions": {
+    "python": "3.13.18",
+    "pillow": "13.0.0",
+    "numpy": "2.4.6"
+  }
+}

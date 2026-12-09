@@ -1,0 +1,765 @@
+{
+  "best_validation_macro_f1": 0.8110407530903381,
+  "classes": [
+    "azurite",
+    "cerussite",
+    "malachite",
+    "pyromorphite",
+    "smithsonite"
+  ],
+  "experiment": "pca_head",
+  "group": "medium",
+  "model": "efficientnet_b0",
+  "seed": 42,
+  "selection_rule": "highest validation macro F1; ties -> fewer components, then smaller C",
+  "selection_trials": [
+    {
+      "C": 0.01,
+      "n_components": 8,
+      "val_macro_f1": 0.8066065373270822
+    },
+    {
+      "C": 0.1,
+      "n_components": 8,
+      "val_macro_f1": 0.80878208648166
+    },
+    {
+      "C": 1.0,
+      "n_components": 8,
+      "val_macro_f1": 0.8100302969282026
+    },
+    {
+      "C": 0.01,
+      "n_components": 16,
+      "val_macro_f1": 0.8066065373270822
+    },
+    {
+      "C": 0.1,
+      "n_components": 16,
+      "val_macro_f1": 0.8110407530903381
+    },
+    {
+      "C": 1.0,
+      "n_components": 16,
+      "val_macro_f1": 0.8090355453284248
+    },
+    {
+      "C": 0.01,
+      "n_components": 32,
+      "val_macro_f1": 0.8065744623164127
+    },
+    {
+      "C": 0.1,
+      "n_components": 32,
+      "val_macro_f1": 0.8090313051679731
+    },
+    {
+      "C": 1.0,
+      "n_components": 32,
+      "val_macro_f1": 0.8088759773791712
+    },
+    {
+      "C": 0.01,
+      "n_components": 64,
+      "val_macro_f1": 0.8065744623164127
+    },
+    {
+      "C": 0.1,
+      "n_components": 64,
+      "val_macro_f1": 0.8097593095978752
+    },
+    {
+      "C": 1.0,
+      "n_components": 64,
+      "val_macro_f1": 0.807321952531853
+    },
+    {
+      "C": 0.01,
+      "n_components": 128,
+      "val_macro_f1": 0.8065744623164127
+    },
+    {
+      "C": 0.1,
+      "n_components": 128,
+      "val_macro_f1": 0.8097593095978752
+    },
+    {
+      "C": 1.0,
+      "n_components": 128,
+      "val_macro_f1": 0.8065079231907186
+    },
+    {
+      "C": 0.01,
+      "n_components": 256,
+      "val_macro_f1": 0.8065744623164127
+    },
+    {
+      "C": 0.1,
+      "n_components": 256,
+      "val_macro_f1": 0.8097593095978752
+    },
+    {
+      "C": 1.0,
+      "n_components": 256,
+      "val_macro_f1": 0.8065079231907186
+    },
+    {
+      "C": 0.01,
+      "n_components": 512,
+      "val_macro_f1": 0.8065744623164127
+    },
+    {
+      "C": 0.1,
+      "n_components": 512,
+      "val_macro_f1": 0.8108685822171389
+    },
+    {
+      "C": 1.0,
+      "n_components": 512,
+      "val_macro_f1": 0.8065079231907186
+    },
+    {
+      "C": 0.01,
+      "n_components": null,
+      "val_macro_f1": 0.8066065373270822
+    },
+    {
+      "C": 0.1,
+      "n_components": null,
+      "val_macro_f1": 0.8097593095978752
+    },
+    {
+      "C": 1.0,
+      "n_components": null,
+      "val_macro_f1": 0.807321952531853
+    }
+  ],
+  "shared_config": {
+    "data": {
+      "augmentation": {
+        "horizontal_flip_probability": 0.5,
+        "rotation_degrees": 10,
+        "rotation_fill": [
+          124,
+          116,
+          104
+        ],
+        "vertical_flip_probability": 0.5
+      },
+      "batch_size": 16,
+      "cache_pad_color": [
+        124,
+        116,
+        104
+      ],
+      "image_size": 224,
+      "normalization_mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "normalization_std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "num_workers": 2
+    },
+    "evaluation": {
+      "calibration_bins": 10,
+      "latency_samples": 100,
+      "top_k": [
+        1,
+        3
+      ]
+    },
+    "groups": [
+      "high",
+      "medium",
+      "low"
+    ],
+    "models": [
+      "resnet18",
+      "efficientnet_b0",
+      "efficientnet_b3"
+    ],
+    "priority_weights": {
+      "high": 0.5,
+      "low": 0.2,
+      "medium": 0.3
+    },
+    "protocol_version": "1.0",
+    "seed": 42,
+    "selection": {
+      "high_group_minimum_worst_class_recall": 0.7,
+      "pws_tie_margin": 0.02
+    },
+    "success_thresholds": {
+      "cpu_inference_mean_seconds_maximum": 3.0,
+      "cross_group_standard_deviation_maximum": 0.1,
+      "expected_calibration_error_maximum": 0.1,
+      "macro_f1_minimum": 0.8,
+      "per_class_precision_minimum": 0.8,
+      "per_class_recall_minimum": 0.8,
+      "top3_accuracy_minimum": 0.85
+    },
+    "training": {
+      "epochs": 20,
+      "learning_rate": 0.001,
+      "loss": "balanced_cross_entropy",
+      "mixed_precision": true,
+      "optimizer": "adamw",
+      "scheduler": "cosine",
+      "selection_metric": "macro_f1",
+      "weight_decay": 0.0001
+    }
+  },
+  "source_checkpoint_sha256": "d59d324e4eda254d7ae61774565e6286260e598b776a0aae802e4a3130de1a0c",
+  "source_results_dir": "/content/mineral-classification/results/preliminary",
+  "test_metrics": {
+    "accuracy": 0.8178403755868544,
+    "confusion_matrix": [
+      [
+        178,
+        7,
+        1,
+        0,
+        1
+      ],
+      [
+        3,
+        150,
+        2,
+        11,
+        38
+      ],
+      [
+        1,
+        6,
+        220,
+        5,
+        9
+      ],
+      [
+        1,
+        21,
+        4,
+        212,
+        16
+      ],
+      [
+        3,
+        44,
+        6,
+        15,
+        111
+      ]
+    ],
+    "expected_calibration_error": 0.02220118870459224,
+    "macro_f1": 0.8114750870946548,
+    "per_class": {
+      "azurite": {
+        "f1": 0.9544235924932976,
+        "precision": 0.956989247311828,
+        "recall": 0.9518716577540107,
+        "support": 187
+      },
+      "cerussite": {
+        "f1": 0.6944444444444444,
+        "precision": 0.6578947368421053,
+        "recall": 0.7352941176470589,
+        "support": 204
+      },
+      "malachite": {
+        "f1": 0.9282700421940928,
+        "precision": 0.944206008583691,
+        "recall": 0.9128630705394191,
+        "support": 241
+      },
+      "pyromorphite": {
+        "f1": 0.8531187122736419,
+        "precision": 0.8724279835390947,
+        "recall": 0.8346456692913385,
+        "support": 254
+      },
+      "smithsonite": {
+        "f1": 0.6271186440677966,
+        "precision": 0.6342857142857142,
+        "recall": 0.6201117318435754,
+        "support": 179
+      }
+    },
+    "top3_accuracy": 0.9821596244131455,
+    "worst_class_recall": 0.6201117318435754
+  },
+  "variants": {
+    "head_no_pca": {
+      "C": 0.1,
+      "n_components": null,
+      "retained_variance": null,
+      "test_metrics": {
+        "accuracy": 0.8187793427230047,
+        "confusion_matrix": [
+          [
+            178,
+            7,
+            1,
+            0,
+            1
+          ],
+          [
+            2,
+            152,
+            2,
+            11,
+            37
+          ],
+          [
+            1,
+            6,
+            220,
+            5,
+            9
+          ],
+          [
+            1,
+            20,
+            4,
+            210,
+            19
+          ],
+          [
+            3,
+            44,
+            5,
+            15,
+            112
+          ]
+        ],
+        "expected_calibration_error": 0.017165560513701432,
+        "macro_f1": 0.8130472312536643,
+        "per_class": {
+          "azurite": {
+            "f1": 0.956989247311828,
+            "precision": 0.9621621621621622,
+            "recall": 0.9518716577540107,
+            "support": 187
+          },
+          "cerussite": {
+            "f1": 0.7020785219399538,
+            "precision": 0.6637554585152838,
+            "recall": 0.7450980392156863,
+            "support": 204
+          },
+          "malachite": {
+            "f1": 0.9302325581395349,
+            "precision": 0.9482758620689655,
+            "recall": 0.9128630705394191,
+            "support": 241
+          },
+          "pyromorphite": {
+            "f1": 0.8484848484848485,
+            "precision": 0.8713692946058091,
+            "recall": 0.8267716535433071,
+            "support": 254
+          },
+          "smithsonite": {
+            "f1": 0.6274509803921569,
+            "precision": 0.6292134831460674,
+            "recall": 0.6256983240223464,
+            "support": 179
+          }
+        },
+        "top3_accuracy": 0.9821596244131455,
+        "worst_class_recall": 0.6256983240223464
+      },
+      "val_metrics": {
+        "accuracy": 0.8166510757717493,
+        "confusion_matrix": [
+          [
+            183,
+            4,
+            1,
+            0,
+            0
+          ],
+          [
+            7,
+            150,
+            6,
+            11,
+            31
+          ],
+          [
+            2,
+            4,
+            218,
+            3,
+            15
+          ],
+          [
+            1,
+            23,
+            4,
+            212,
+            15
+          ],
+          [
+            0,
+            45,
+            7,
+            17,
+            110
+          ]
+        ],
+        "expected_calibration_error": 0.03351454150794355,
+        "macro_f1": 0.8097593095978752,
+        "per_class": {
+          "azurite": {
+            "f1": 0.9606299212598425,
+            "precision": 0.9481865284974094,
+            "recall": 0.973404255319149,
+            "support": 188
+          },
+          "cerussite": {
+            "f1": 0.6960556844547564,
+            "precision": 0.6637168141592921,
+            "recall": 0.7317073170731707,
+            "support": 205
+          },
+          "malachite": {
+            "f1": 0.9121338912133892,
+            "precision": 0.923728813559322,
+            "recall": 0.9008264462809917,
+            "support": 242
+          },
+          "pyromorphite": {
+            "f1": 0.8514056224899599,
+            "precision": 0.8724279835390947,
+            "recall": 0.8313725490196079,
+            "support": 255
+          },
+          "smithsonite": {
+            "f1": 0.6285714285714286,
+            "precision": 0.6432748538011696,
+            "recall": 0.6145251396648045,
+            "support": 179
+          }
+        },
+        "top3_accuracy": 0.9878391019644528,
+        "worst_class_recall": 0.6145251396648045
+      }
+    },
+    "head_pca": {
+      "C": 0.1,
+      "n_components": 16,
+      "retained_variance": 0.9997076392173767,
+      "test_metrics": {
+        "accuracy": 0.8178403755868544,
+        "confusion_matrix": [
+          [
+            178,
+            7,
+            1,
+            0,
+            1
+          ],
+          [
+            3,
+            150,
+            2,
+            11,
+            38
+          ],
+          [
+            1,
+            6,
+            220,
+            5,
+            9
+          ],
+          [
+            1,
+            21,
+            4,
+            212,
+            16
+          ],
+          [
+            3,
+            44,
+            6,
+            15,
+            111
+          ]
+        ],
+        "expected_calibration_error": 0.02220118870459224,
+        "macro_f1": 0.8114750870946548,
+        "per_class": {
+          "azurite": {
+            "f1": 0.9544235924932976,
+            "precision": 0.956989247311828,
+            "recall": 0.9518716577540107,
+            "support": 187
+          },
+          "cerussite": {
+            "f1": 0.6944444444444444,
+            "precision": 0.6578947368421053,
+            "recall": 0.7352941176470589,
+            "support": 204
+          },
+          "malachite": {
+            "f1": 0.9282700421940928,
+            "precision": 0.944206008583691,
+            "recall": 0.9128630705394191,
+            "support": 241
+          },
+          "pyromorphite": {
+            "f1": 0.8531187122736419,
+            "precision": 0.8724279835390947,
+            "recall": 0.8346456692913385,
+            "support": 254
+          },
+          "smithsonite": {
+            "f1": 0.6271186440677966,
+            "precision": 0.6342857142857142,
+            "recall": 0.6201117318435754,
+            "support": 179
+          }
+        },
+        "top3_accuracy": 0.9821596244131455,
+        "worst_class_recall": 0.6201117318435754
+      },
+      "val_metrics": {
+        "accuracy": 0.8175865294667914,
+        "confusion_matrix": [
+          [
+            184,
+            3,
+            1,
+            0,
+            0
+          ],
+          [
+            6,
+            150,
+            6,
+            10,
+            33
+          ],
+          [
+            2,
+            5,
+            218,
+            3,
+            14
+          ],
+          [
+            1,
+            22,
+            5,
+            211,
+            16
+          ],
+          [
+            0,
+            45,
+            7,
+            16,
+            111
+          ]
+        ],
+        "expected_calibration_error": 0.03348332891640477,
+        "macro_f1": 0.8110407530903381,
+        "per_class": {
+          "azurite": {
+            "f1": 0.9658792650918635,
+            "precision": 0.9533678756476683,
+            "recall": 0.9787234042553191,
+            "support": 188
+          },
+          "cerussite": {
+            "f1": 0.6976744186046512,
+            "precision": 0.6666666666666666,
+            "recall": 0.7317073170731707,
+            "support": 205
+          },
+          "malachite": {
+            "f1": 0.9102296450939458,
+            "precision": 0.919831223628692,
+            "recall": 0.9008264462809917,
+            "support": 242
+          },
+          "pyromorphite": {
+            "f1": 0.8525252525252526,
+            "precision": 0.8791666666666667,
+            "recall": 0.8274509803921568,
+            "support": 255
+          },
+          "smithsonite": {
+            "f1": 0.6288951841359773,
+            "precision": 0.6379310344827587,
+            "recall": 0.6201117318435754,
+            "support": 179
+          }
+        },
+        "top3_accuracy": 0.9878391019644528,
+        "worst_class_recall": 0.6201117318435754
+      }
+    },
+    "source": {
+      "test_metrics": {
+        "accuracy": 0.812206572769953,
+        "confusion_matrix": [
+          [
+            179,
+            7,
+            0,
+            0,
+            1
+          ],
+          [
+            2,
+            158,
+            2,
+            14,
+            28
+          ],
+          [
+            2,
+            9,
+            217,
+            6,
+            7
+          ],
+          [
+            1,
+            23,
+            4,
+            210,
+            16
+          ],
+          [
+            3,
+            50,
+            7,
+            18,
+            101
+          ]
+        ],
+        "expected_calibration_error": 0.02069411179043291,
+        "macro_f1": 0.8048830595862537,
+        "per_class": {
+          "azurite": {
+            "f1": 0.9572192513368984,
+            "precision": 0.9572192513368984,
+            "recall": 0.9572192513368984,
+            "support": 187
+          },
+          "cerussite": {
+            "f1": 0.7006651884700665,
+            "precision": 0.6396761133603239,
+            "recall": 0.7745098039215687,
+            "support": 204
+          },
+          "malachite": {
+            "f1": 0.921443736730361,
+            "precision": 0.9434782608695652,
+            "recall": 0.9004149377593361,
+            "support": 241
+          },
+          "pyromorphite": {
+            "f1": 0.8366533864541833,
+            "precision": 0.8467741935483871,
+            "recall": 0.8267716535433071,
+            "support": 254
+          },
+          "smithsonite": {
+            "f1": 0.608433734939759,
+            "precision": 0.6601307189542484,
+            "recall": 0.5642458100558659,
+            "support": 179
+          }
+        },
+        "top3_accuracy": 0.9802816901408451,
+        "worst_class_recall": 0.5642458100558659
+      },
+      "val_metrics": {
+        "accuracy": 0.813844714686623,
+        "confusion_matrix": [
+          [
+            184,
+            3,
+            1,
+            0,
+            0
+          ],
+          [
+            7,
+            160,
+            6,
+            9,
+            23
+          ],
+          [
+            2,
+            6,
+            220,
+            3,
+            11
+          ],
+          [
+            1,
+            28,
+            7,
+            206,
+            13
+          ],
+          [
+            0,
+            50,
+            8,
+            21,
+            100
+          ]
+        ],
+        "expected_calibration_error": 0.019429069130197155,
+        "macro_f1": 0.8055822651764928,
+        "per_class": {
+          "azurite": {
+            "f1": 0.9633507853403142,
+            "precision": 0.9484536082474226,
+            "recall": 0.9787234042553191,
+            "support": 188
+          },
+          "cerussite": {
+            "f1": 0.7079646017699115,
+            "precision": 0.6477732793522267,
+            "recall": 0.7804878048780488,
+            "support": 205
+          },
+          "malachite": {
+            "f1": 0.9090909090909091,
+            "precision": 0.9090909090909091,
+            "recall": 0.9090909090909091,
+            "support": 242
+          },
+          "pyromorphite": {
+            "f1": 0.8340080971659919,
+            "precision": 0.8619246861924686,
+            "recall": 0.807843137254902,
+            "support": 255
+          },
+          "smithsonite": {
+            "f1": 0.6134969325153374,
+            "precision": 0.6802721088435374,
+            "recall": 0.5586592178770949,
+            "support": 179
+          }
+        },
+        "top3_accuracy": 0.990645463049579,
+        "worst_class_recall": 0.5586592178770949
+      }
+    }
+  }
+}

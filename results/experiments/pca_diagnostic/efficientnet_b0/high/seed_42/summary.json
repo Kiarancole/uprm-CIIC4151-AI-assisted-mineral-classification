@@ -1,0 +1,197 @@
+{
+  "classes": [
+    "baryte",
+    "beryl",
+    "copper",
+    "fluorite",
+    "quartz"
+  ],
+  "components_for_variance": {
+    "0.80": 1,
+    "0.90": 2,
+    "0.95": 3,
+    "0.99": 5
+  },
+  "embedding_size": 1280,
+  "experiment": "pca_diagnostic",
+  "explained_variance_ratio_first_20": [
+    0.8588836789131165,
+    0.07475900650024414,
+    0.03404892608523369,
+    0.01505967229604721,
+    0.012762545607984066,
+    0.004359250422567129,
+    2.2540572899742983e-05,
+    1.536341915198136e-05,
+    1.391990008414723e-05,
+    1.2408134352881461e-05,
+    9.529237104288768e-06,
+    8.136985343298875e-06,
+    5.909185802011052e-06,
+    5.343145858205389e-06,
+    4.519052254181588e-06,
+    3.080514034081716e-06,
+    2.862927658497938e-06,
+    2.5810234092205064e-06,
+    1.9596168385760393e-06,
+    1.880497961792571e-06
+  ],
+  "figures": [
+    "pca_scatter_val.png",
+    "pca_cumulative_variance.png"
+  ],
+  "group": "high",
+  "model": "efficientnet_b0",
+  "overlap_measured_in_components": 50,
+  "seed": 42,
+  "separability_val": {
+    "centroid_distance_matrix": [
+      [
+        0.0,
+        9.837935447692871,
+        16.610464096069336,
+        15.290369987487793,
+        10.540956497192383
+      ],
+      [
+        9.837935447692871,
+        0.0,
+        21.974853515625,
+        15.766919136047363,
+        13.536019325256348
+      ],
+      [
+        16.610464096069336,
+        21.974853515625,
+        0.0,
+        24.418834686279297,
+        20.50513458251953
+      ],
+      [
+        15.290369987487793,
+        15.766919136047363,
+        24.418834686279297,
+        0.0,
+        6.912785530090332
+      ],
+      [
+        10.540956497192383,
+        13.536019325256348,
+        20.50513458251953,
+        6.912785530090332,
+        0.0
+      ]
+    ],
+    "mean_neighbor_purity": 0.48760747512668734,
+    "n_neighbors": 10,
+    "per_class": {
+      "baryte": {
+        "most_overlapping_class": "quartz",
+        "neighbor_purity": 0.2244712990936556,
+        "neighbor_share_by_class": {
+          "baryte": 0.2244712990936556,
+          "beryl": 0.056797583081571,
+          "copper": 0.03413897280966768,
+          "fluorite": 0.20241691842900303,
+          "quartz": 0.48217522658610273
+        },
+        "overlap_share": 0.48217522658610273
+      },
+      "beryl": {
+        "most_overlapping_class": "quartz",
+        "neighbor_purity": 0.4246913580246914,
+        "neighbor_share_by_class": {
+          "baryte": 0.09753086419753086,
+          "beryl": 0.4246913580246914,
+          "copper": 0.008641975308641974,
+          "fluorite": 0.2234567901234568,
+          "quartz": 0.24567901234567902
+        },
+        "overlap_share": 0.24567901234567902
+      },
+      "copper": {
+        "most_overlapping_class": "quartz",
+        "neighbor_purity": 0.7088785046728971,
+        "neighbor_share_by_class": {
+          "baryte": 0.03878504672897196,
+          "beryl": 0.010280373831775701,
+          "copper": 0.7088785046728971,
+          "fluorite": 0.07710280373831775,
+          "quartz": 0.1649532710280374
+        },
+        "overlap_share": 0.1649532710280374
+      },
+      "fluorite": {
+        "most_overlapping_class": "quartz",
+        "neighbor_purity": 0.4935446009389671,
+        "neighbor_share_by_class": {
+          "baryte": 0.08685446009389672,
+          "beryl": 0.06502347417840376,
+          "copper": 0.01795774647887324,
+          "fluorite": 0.4935446009389671,
+          "quartz": 0.33661971830985915
+        },
+        "overlap_share": 0.33661971830985915
+      },
+      "quartz": {
+        "most_overlapping_class": "fluorite",
+        "neighbor_purity": 0.5864516129032258,
+        "neighbor_share_by_class": {
+          "baryte": 0.12838709677419355,
+          "beryl": 0.04153225806451613,
+          "copper": 0.02217741935483871,
+          "fluorite": 0.22145161290322582,
+          "quartz": 0.5864516129032258
+        },
+        "overlap_share": 0.22145161290322582
+      }
+    }
+  },
+  "source_checkpoint_sha256": "b0161bb2c611662b5bc0c794dee6c6f532ca10c6969e001eb8c61be3aee097f5",
+  "source_macro_f1_recomputation_difference": 0.0,
+  "source_results_dir": "/content/mineral-classification/results/preliminary",
+  "source_test_confusion_matrix": [
+    [
+      195,
+      28,
+      11,
+      29,
+      70
+    ],
+    [
+      33,
+      144,
+      3,
+      31,
+      28
+    ],
+    [
+      23,
+      8,
+      170,
+      3,
+      10
+    ],
+    [
+      136,
+      64,
+      23,
+      473,
+      155
+    ],
+    [
+      322,
+      61,
+      36,
+      198,
+      620
+    ]
+  ],
+  "source_test_per_class_f1": {
+    "baryte": 0.3742802303262956,
+    "beryl": 0.5294117647058824,
+    "copper": 0.7439824945295405,
+    "fluorite": 0.5968454258675079,
+    "quartz": 0.5849056603773585
+  }
+}

@@ -1,0 +1,197 @@
+{
+  "classes": [
+    "calcite",
+    "gypsum",
+    "hematite",
+    "pyrite",
+    "wulfenite"
+  ],
+  "components_for_variance": {
+    "0.80": 1,
+    "0.90": 2,
+    "0.95": 3,
+    "0.99": 5
+  },
+  "embedding_size": 1280,
+  "experiment": "pca_diagnostic",
+  "explained_variance_ratio_first_20": [
+    0.8688032031059265,
+    0.07595871388912201,
+    0.02735937014222145,
+    0.016991356387734413,
+    0.009801014326512814,
+    0.0008532177889719605,
+    7.866167288739234e-05,
+    2.189452607126441e-05,
+    1.6891377526917495e-05,
+    1.550182241771836e-05,
+    1.1804374480561819e-05,
+    8.487692866765428e-06,
+    7.317541076190537e-06,
+    6.460706117650261e-06,
+    5.387153123592725e-06,
+    4.691477897722507e-06,
+    4.360221737442771e-06,
+    3.9879655560071114e-06,
+    3.3720982628437923e-06,
+    3.075595941481879e-06
+  ],
+  "figures": [
+    "pca_scatter_val.png",
+    "pca_cumulative_variance.png"
+  ],
+  "group": "low",
+  "model": "efficientnet_b0",
+  "overlap_measured_in_components": 50,
+  "seed": 42,
+  "separability_val": {
+    "centroid_distance_matrix": [
+      [
+        0.0,
+        19.301464080810547,
+        28.38703727722168,
+        26.852718353271484,
+        23.002685546875
+      ],
+      [
+        19.301464080810547,
+        0.0,
+        12.450746536254883,
+        10.873592376708984,
+        11.056123733520508
+      ],
+      [
+        28.38703727722168,
+        12.450746536254883,
+        0.0,
+        8.26635456085205,
+        17.51834487915039
+      ],
+      [
+        26.852718353271484,
+        10.873592376708984,
+        8.26635456085205,
+        0.0,
+        14.631219863891602
+      ],
+      [
+        23.002685546875,
+        11.056123733520508,
+        17.51834487915039,
+        14.631219863891602,
+        0.0
+      ]
+    ],
+    "mean_neighbor_purity": 0.526847247127274,
+    "n_neighbors": 10,
+    "per_class": {
+      "calcite": {
+        "most_overlapping_class": "gypsum",
+        "neighbor_purity": 0.6954081632653061,
+        "neighbor_share_by_class": {
+          "calcite": 0.6954081632653061,
+          "gypsum": 0.13010204081632654,
+          "hematite": 0.034591836734693876,
+          "pyrite": 0.0823469387755102,
+          "wulfenite": 0.05755102040816327
+        },
+        "overlap_share": 0.13010204081632654
+      },
+      "gypsum": {
+        "most_overlapping_class": "calcite",
+        "neighbor_purity": 0.16368159203980098,
+        "neighbor_share_by_class": {
+          "calcite": 0.609950248756219,
+          "gypsum": 0.16368159203980098,
+          "hematite": 0.05970149253731343,
+          "pyrite": 0.09651741293532339,
+          "wulfenite": 0.07014925373134329
+        },
+        "overlap_share": 0.609950248756219
+      },
+      "hematite": {
+        "most_overlapping_class": "pyrite",
+        "neighbor_purity": 0.5479166666666667,
+        "neighbor_share_by_class": {
+          "calcite": 0.16875,
+          "gypsum": 0.065625,
+          "hematite": 0.5479166666666667,
+          "pyrite": 0.1796875,
+          "wulfenite": 0.03802083333333333
+        },
+        "overlap_share": 0.1796875
+      },
+      "pyrite": {
+        "most_overlapping_class": "calcite",
+        "neighbor_purity": 0.5911428571428572,
+        "neighbor_share_by_class": {
+          "calcite": 0.20342857142857143,
+          "gypsum": 0.05114285714285714,
+          "hematite": 0.10857142857142857,
+          "pyrite": 0.5911428571428572,
+          "wulfenite": 0.045714285714285714
+        },
+        "overlap_share": 0.20342857142857143
+      },
+      "wulfenite": {
+        "most_overlapping_class": "calcite",
+        "neighbor_purity": 0.6360869565217391,
+        "neighbor_share_by_class": {
+          "calcite": 0.21739130434782608,
+          "gypsum": 0.07869565217391304,
+          "hematite": 0.01217391304347826,
+          "pyrite": 0.05565217391304348,
+          "wulfenite": 0.6360869565217391
+        },
+        "overlap_share": 0.21739130434782608
+      }
+    }
+  },
+  "source_checkpoint_sha256": "cf4d11c643bdfc535056c7149a8bd1997635d918731f7b03261f113cf8f87f14",
+  "source_macro_f1_recomputation_difference": 0.0,
+  "source_results_dir": "/content/mineral-classification/results/preliminary",
+  "source_test_confusion_matrix": [
+    [
+      428,
+      373,
+      50,
+      84,
+      54
+    ],
+    [
+      43,
+      106,
+      15,
+      21,
+      18
+    ],
+    [
+      0,
+      14,
+      160,
+      16,
+      2
+    ],
+    [
+      8,
+      34,
+      50,
+      250,
+      8
+    ],
+    [
+      4,
+      15,
+      7,
+      30,
+      172
+    ]
+  ],
+  "source_test_per_class_f1": {
+    "calcite": 0.5815217391304348,
+    "gypsum": 0.28456375838926173,
+    "hematite": 0.6751054852320675,
+    "pyrite": 0.6657789613848203,
+    "wulfenite": 0.7136929460580913
+  }
+}

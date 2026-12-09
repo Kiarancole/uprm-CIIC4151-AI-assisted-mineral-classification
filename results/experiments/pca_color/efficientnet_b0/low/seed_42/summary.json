@@ -1,0 +1,240 @@
+{
+  "assimilation_time_seconds": 1300.9333922119995,
+  "best_epoch": 19,
+  "best_validation_macro_f1": 0.5930035603493511,
+  "checkpoint_sha256": "a92183f335d404e56aa8aa9dec5c9017e240a89585d1b13674c77142cbd18fcf",
+  "classes": [
+    "calcite",
+    "gypsum",
+    "hematite",
+    "pyrite",
+    "wulfenite"
+  ],
+  "complexity": {
+    "total_parameters": 4013953,
+    "trainable_parameters": 4013953
+  },
+  "cpu_inference_latency": {
+    "mean_seconds": 0.045654731769955104,
+    "median_seconds": 0.045149682000101166,
+    "p95_seconds": 0.05041457684997112,
+    "samples": 100
+  },
+  "device": "cuda",
+  "git_commit": "a38b9afd456fdba7e56d4f55cadb0c7fc9019035",
+  "group": "low",
+  "hardware": {
+    "gpu": "Tesla T4",
+    "processor": "x86_64"
+  },
+  "model": "efficientnet_b0",
+  "protocol_version": "1.0+pca_color",
+  "seed": 42,
+  "shared_config": {
+    "data": {
+      "augmentation": {
+        "horizontal_flip_probability": 0.5,
+        "pca_color": {
+          "alpha_std": 0.1,
+          "computed_statistics": {
+            "eigenvectors": [
+              [
+                0.597299587920937,
+                -0.6748188938372389,
+                -0.4334197305035434
+              ],
+              [
+                0.5851002210351177,
+                -0.002969711123067764,
+                0.810955554984675
+              ],
+              [
+                0.5485352619605562,
+                0.7379773989331452,
+                -0.3930628767127894
+              ]
+            ],
+            "explained_variance_ratio": [
+              0.9451507040878242,
+              0.04779196882059042,
+              0.007057327091585227
+            ],
+            "images_sampled": 2000,
+            "standard_deviations": [
+              0.4948840861591916,
+              0.11128340830174437,
+              0.04276348401544765
+            ]
+          },
+          "pixels_per_image": 1024,
+          "sample_images": 2000
+        },
+        "rotation_degrees": 10,
+        "rotation_fill": [
+          124,
+          116,
+          104
+        ],
+        "vertical_flip_probability": 0.5
+      },
+      "batch_size": 16,
+      "cache_pad_color": [
+        124,
+        116,
+        104
+      ],
+      "image_size": 224,
+      "normalization_mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "normalization_std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "num_workers": 2
+    },
+    "evaluation": {
+      "calibration_bins": 10,
+      "latency_samples": 100,
+      "top_k": [
+        1,
+        3
+      ]
+    },
+    "experiment": {
+      "baseline_protocol_version": "1.0",
+      "changes": [
+        "data.augmentation.pca_color added; every other setting is identical to configs/preliminary_experiment.json"
+      ],
+      "description": "Baseline protocol plus PCA color augmentation (Fancy PCA) on training images",
+      "name": "pca_color"
+    },
+    "groups": [
+      "high",
+      "medium",
+      "low"
+    ],
+    "models": [
+      "resnet18",
+      "efficientnet_b0",
+      "efficientnet_b3"
+    ],
+    "priority_weights": {
+      "high": 0.5,
+      "low": 0.2,
+      "medium": 0.3
+    },
+    "protocol_version": "1.0+pca_color",
+    "seed": 42,
+    "selection": {
+      "high_group_minimum_worst_class_recall": 0.7,
+      "pws_tie_margin": 0.02
+    },
+    "success_thresholds": {
+      "cpu_inference_mean_seconds_maximum": 3.0,
+      "cross_group_standard_deviation_maximum": 0.1,
+      "expected_calibration_error_maximum": 0.1,
+      "macro_f1_minimum": 0.8,
+      "per_class_precision_minimum": 0.8,
+      "per_class_recall_minimum": 0.8,
+      "top3_accuracy_minimum": 0.85
+    },
+    "training": {
+      "epochs": 20,
+      "learning_rate": 0.001,
+      "loss": "balanced_cross_entropy",
+      "mixed_precision": true,
+      "optimizer": "adamw",
+      "scheduler": "cosine",
+      "selection_metric": "macro_f1",
+      "weight_decay": 0.0001
+    }
+  },
+  "test_loss": 0.9012777141839357,
+  "test_metrics": {
+    "accuracy": 0.6233435270132518,
+    "confusion_matrix": [
+      [
+        526,
+        226,
+        65,
+        113,
+        59
+      ],
+      [
+        59,
+        80,
+        16,
+        32,
+        16
+      ],
+      [
+        1,
+        8,
+        168,
+        13,
+        2
+      ],
+      [
+        12,
+        18,
+        50,
+        262,
+        8
+      ],
+      [
+        7,
+        8,
+        7,
+        19,
+        187
+      ]
+    ],
+    "expected_calibration_error": 0.06345989730562275,
+    "macro_f1": 0.608292962736557,
+    "per_class": {
+      "calcite": {
+        "f1": 0.6599749058971142,
+        "precision": 0.8694214876033057,
+        "recall": 0.531850353892821,
+        "support": 989
+      },
+      "gypsum": {
+        "f1": 0.2946593001841621,
+        "precision": 0.23529411764705882,
+        "recall": 0.39408866995073893,
+        "support": 203
+      },
+      "hematite": {
+        "f1": 0.6746987951807228,
+        "precision": 0.5490196078431373,
+        "recall": 0.875,
+        "support": 192
+      },
+      "pyrite": {
+        "f1": 0.6641318124207858,
+        "precision": 0.5968109339407744,
+        "recall": 0.7485714285714286,
+        "support": 350
+      },
+      "wulfenite": {
+        "f1": 0.748,
+        "precision": 0.6875,
+        "recall": 0.8201754385964912,
+        "support": 228
+      }
+    },
+    "top3_accuracy": 0.9424057084607543,
+    "worst_class_recall": 0.39408866995073893
+  },
+  "training_seconds": 1300.9333922119995,
+  "versions": {
+    "numpy": "2.4.6",
+    "python": "3.13.16",
+    "torch": "2.14.1+cu130",
+    "torchvision": "0.29.1+cu130"
+  }
+}
