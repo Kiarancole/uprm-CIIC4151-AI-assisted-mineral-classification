@@ -11,6 +11,48 @@ from torchvision import datasets, transforms
 
 from model.models import build_model
 
+# TODO change model save file to new model save .pt
+MODEL_SAVE_FILE = "best_model.pt"
+
+# TODO ensure this is working with 'big' model
+MODEL_ATTRIBUTE_COUNT = 15
+
+# TODO MAKE SURE MINERALS ARE IN CORRECT ORDER EQUAL TO MODEL TRAIN
+MINERALS_BY_PRIORIITY = [
+    "Baryte",
+    "Beryl",
+    "Copper",
+    "Flourite",
+    "Quartz",
+    "Azurite",
+    "Malachite",
+    "Smithsonite",
+    "Cerussite",
+    "Pyromorphite",
+    "Wulfenite",
+    "Calcite",
+    "Gypsum",
+    "Hematite",
+    "Pyrite",
+]
+
+MINERALS_ALPHABETICAL = [
+    "Azurite",
+    "Baryte",
+    "Beryl",
+    "Calcite",
+    "Cerussite",
+    "Copper",
+    "Fluorite",
+    "Gypsum",
+    "Hematite",
+    "Malachite",
+    "Pyrite",
+    "Pyromorphite",
+    "Quartz",
+    "Smithsonite",
+    "Wulfenite",
+]
 
 class MineralImage(BaseModel):
     uploaded_image: bytes
@@ -23,19 +65,17 @@ class ModelHandler:
 
     def load_model(self):
 
-        some_path_todo = os.path.join("best_model.pt")
+        model_save_path = os.path.join(MODEL_SAVE_FILE)
 
         device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
         print(device)
 
-        # TODO load model here and set self.model
         self.model = efficientnet_b0
-        self.model = build_model("efficientnet_b0", num_classes=5).to(device)
-        self.model.load_state_dict(torch.load(some_path_todo, weights_only=True, map_location=device))
+        self.model = build_model("efficientnet_b0", num_classes=MODEL_ATTRIBUTE_COUNT).to(device)
+        self.model.load_state_dict(torch.load(model_save_path, weights_only=True, map_location=device))
         self.model.eval()
 
         self.is_loaded = True
-        # TODO maybe add the matching values to the minerals here
 
 
     def predict_mineral(self, image_package: MineralImage):
@@ -49,20 +89,19 @@ class ModelHandler:
 
         image_tensor = transform(image)
         image_tensor = image_tensor.to(torch.device("cpu"), non_blocking=True)
-        print(type(self.model))
         result = self.model(image_tensor.float().unsqueeze(0))
         # ???????????????? foul magic
 
         probability = torch.softmax(result, dim=1).cpu().detach().numpy()[0].tolist()
-        probability_number = max(probability)
-        prediction = probability.index(probability_number)
+        probability_number = max(probability) # returns highest result probability
+        prediction_index = probability.index(probability_number) # returns the index position of highest prob
+        mineral_name = MINERALS_ALPHABETICAL[prediction_index]
 
         # TODO match prediction to the correct value for the class (right mineral per position/number)
-        return {'result': prediction,
+        return {
+                'mineral_name': mineral_name,
                 'probability': probability_number,
                 }
-
-        # TODO call model to predict stuff post processing/checking image
 
     @staticmethod
     def check_encoding(base64_image: bytes):
