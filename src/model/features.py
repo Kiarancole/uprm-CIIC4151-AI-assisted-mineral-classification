@@ -128,6 +128,11 @@ def _extract_split(backbone: nn.Module, classifier: nn.Module, loader: DataLoade
     return np.concatenate(features), np.concatenate(logits), np.concatenate(labels)
 
 
+def extract_split(backbone: nn.Module, classifier: nn.Module, loader: DataLoader, device: torch.device):
+    """(embeddings, original-classifier logits, labels) for one un-shuffled split."""
+    return _extract_split(backbone, classifier, loader, device)
+
+
 def _softmax(logits: np.ndarray) -> np.ndarray:
     shifted = logits - logits.max(axis=1, keepdims=True)
     exponential = np.exp(shifted)
