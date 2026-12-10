@@ -40,7 +40,7 @@ import torch
 import torchvision
 
 from model.config import load_final_config, smoke_test_config
-from model.data import build_dataloaders, prepare_full_cache, sha256_file
+from model.data import background_settings_key, build_dataloaders, prepare_full_cache, sha256_file
 from model.experiments import ROOT, write_json
 from model.features import build_evaluation_loaders, extract_split, split_backbone
 from model.final_head import confidence_report, export_head, head_probabilities, select_confidence_threshold, softmax
@@ -67,21 +67,46 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--results-dir", default=ROOT / "results/final")
     parser.add_argument("--retrain", action="store_true", help="Train again even if a finished checkpoint exists")
     parser.add_argument("--check-images", type=int, default=200, help="Validation images used to check the saved model")
+    parser.add_argument(
+        "--data-root",
+        default=None,
+        help="CSE_Capstone_Data folder with the original photos. When given, the inference check and the CPU "
+        "latency use the original photos (full preprocessing, including background removal) instead of the cache.",
+    )
     parser.add_argument("--smoke-test", action="store_true", help="One epoch and a small head grid; never for official results")
     return parser.parse_args()
 
 
-def train_or_resume(args, config, model_name, loaders, class_names, class_weights, device, run_dir):
+def training_fingerprint(config, dataset_meta) -> dict:
+    """What a finished training run must match to be reused: same images and same training settings."""
+    return {
+        "cache_zip_sha256": dataset_meta["zip_sha256"],
+        "training": config["training"],
+        "augmentation": config["data"]["augmentation"],
+        "background_removal": background_settings_key(config["data"].get("background_removal")),
+    }
+
+
+def train_or_resume(args, config, model_name, loaders, class_names, class_weights, device, run_dir, fingerprint):
     """Step 1. Returns the training record (history, best epoch, checkpoint hash)."""
     checkpoint_path = run_dir / "best_model.pt"
     record_path = run_dir / "training.json"
     if record_path.is_file() and checkpoint_path.is_file() and not args.retrain:
         with record_path.open(encoding="utf-8") as stream:
             record = json.load(stream)
-        if sha256_file(checkpoint_path) == record["checkpoint_sha256"]:
+        # Drop the computed color statistics: they are derived from the images, which the cache hash covers.
+        saved = json.loads(json.dumps(record.get("fingerprint")))
+        current = json.loads(json.dumps(fingerprint))
+        for item in (saved, current):
+            if item:
+                item.get("augmentation", {}).get("pca_color", {}).pop("computed_statistics", None)
+        if saved != current:
+            print("The saved training run used different images or settings; training again")
+        elif sha256_file(checkpoint_path) != record["checkpoint_sha256"]:
+            print("WARNING: checkpoint does not match training.json; training again")
+        else:
             print(f"Reusing the finished training run in {run_dir} (pass --retrain to start over)")
             return record
-        print("WARNING: checkpoint does not match training.json; training again")
 
     model = build_model(model_name, num_classes=len(class_names)).to(device)
     fitted = fit_network(
@@ -96,6 +121,7 @@ def train_or_resume(args, config, model_name, loaders, class_names, class_weight
     record = {
         **fitted,
         "checkpoint_sha256": sha256_file(checkpoint_path),
+        "fingerprint": fingerprint,
         "complexity": count_parameters(model),
         "color_statistics": config["data"]["augmentation"]["pca_color"]["computed_statistics"],
         "device": str(device),
@@ -129,8 +155,17 @@ def extract_or_load_embeddings(config, model_name, dataset_root, dataset_meta, c
     return arrays, loaders, class_names
 
 
+def original_paths(cache_dir, dataset_meta, dataset_root, cached_paths, data_root):
+    """Map extracted cache files back to the original photos through the cache index."""
+    import pandas as pd
+
+    index_path = Path(cache_dir) / f"{Path(dataset_meta['zip']).stem}_index.csv"
+    index = pd.read_csv(index_path).set_index("zip_path")["rel_path"]
+    return [str(Path(data_root) / index[Path(path).relative_to(dataset_root).as_posix()]) for path in cached_paths]
+
+
 def cpu_latency(classifier, paths, samples: int) -> dict[str, float]:
-    """End-to-end time for one image on CPU: open, letterbox, network and head."""
+    """End-to-end time for one image on CPU: open, background removal (if any), letterbox, network and head."""
     paths = paths[:samples]
     for path in paths[:5]:
         classifier.predict(path)
@@ -145,6 +180,19 @@ def cpu_latency(classifier, paths, samples: int) -> dict[str, float]:
         "median_seconds": float(statistics.median(timings)),
         "p95_seconds": float(np.percentile(timings, 95)),
     }
+
+
+def background_details(config) -> dict | None:
+    settings = background_settings_key(config["data"].get("background_removal"))
+    if settings is None:
+        return None
+    from importlib.metadata import PackageNotFoundError, version
+
+    try:
+        rembg_version = version("rembg")
+    except PackageNotFoundError:
+        rembg_version = None
+    return {**settings, "library": "rembg", "rembg_version": rembg_version}
 
 
 def write_report(path: Path, summary: dict) -> None:
@@ -171,7 +219,7 @@ def write_report(path: Path, summary: dict) -> None:
         f"| Priority-Weighted Score | {summary['test']['priority_weighted_score']:.4f} | |",
         f"| High / medium / low macro F1 | {groups['high']:.4f} / {groups['medium']:.4f} / {groups['low']:.4f} | |",
         f"| Cross-group SD | {summary['test']['cross_group_standard_deviation']:.4f} | ≤ {checks['cross_group_standard_deviation']['target']} |",
-        f"| CPU latency, mean per image | {summary['cpu_inference_latency']['mean_seconds']:.3f} s | ≤ {checks['cpu_inference_mean_seconds']['target']} s |",
+        f"| CPU latency, mean per image ({summary['cpu_inference_latency']['source']}) | {summary['cpu_inference_latency']['mean_seconds']:.3f} s | ≤ {checks['cpu_inference_mean_seconds']['target']} s |",
         "",
         f"Low-confidence threshold: **{summary['confidence']['threshold']:.4f}** (validation: {summary['confidence']['val_coverage']:.1%} of predictions not flagged, "
         f"{summary['confidence']['val_accuracy_not_flagged'] or 0:.1%} of those correct). On test: {low['flagged_share']:.1%} flagged; "
@@ -217,6 +265,7 @@ def main() -> None:
         expected_seed=seed,
         expected_image_size=int(config["data"]["image_size"]),
         expected_pad_color=list(config["data"]["cache_pad_color"]),
+        expected_background=config["data"].get("background_removal"),
     )
     groups = dataset_meta["groups"]
     # Also computes the PCA color directions from the training images and stores
@@ -225,8 +274,13 @@ def main() -> None:
     print(f"{len(class_names)} classes: {class_names}")
 
     # 1. Train (or resume)
-    run_dir = Path(args.checkpoint_dir) / "final" / model_name / f"seed_{seed}{suffix}"
-    training = train_or_resume(args, config, model_name, loaders, class_names, class_weights, device, run_dir)
+    # Folders are named after final_model.name, so a new version (e.g. with background removal) never
+    # reuses or overwrites an earlier one.
+    run_dir = Path(args.checkpoint_dir) / "final" / final["name"] / f"seed_{seed}{suffix}"
+    fingerprint = training_fingerprint(config, dataset_meta)
+    training = train_or_resume(
+        args, config, model_name, loaders, class_names, class_weights, device, run_dir, fingerprint
+    )
     checkpoint_path = run_dir / "best_model.pt"
     color_statistics = config["data"]["augmentation"]["pca_color"]["computed_statistics"]
     if color_statistics != training["color_statistics"]:
@@ -311,6 +365,7 @@ def main() -> None:
             "jpeg_subsampling": "4:4:4",
             "normalization_mean": list(config["data"]["normalization_mean"]),
             "normalization_std": list(config["data"]["normalization_std"]),
+            "background_removal": background_details(config),
         },
         "color_statistics": color_statistics,
         "head": {
@@ -352,22 +407,37 @@ def main() -> None:
     save_final_model(output_dir, network_checkpoint=checkpoint_path, head_arrays=head_arrays, metadata=metadata)
     print(f"Saved the final model to {output_dir}")
 
-    classifier = load_final_model(output_dir, device="cpu")
+    # The API runs on a CPU, so background removal is asked to run on the CPU too.
+    classifier = load_final_model(output_dir, device="cpu", background_providers=["CPUExecutionProvider"])
+    background_providers = classifier.background.providers if classifier.background else []
     val_paths = [path for path, _ in eval_loaders["val"].dataset.samples]
+    test_paths = [path for path, _ in eval_loaders["test"].dataset.samples]
+    source = "cached images"
+    if args.data_root:
+        val_paths = original_paths(args.cache_dir, dataset_meta, dataset_root, val_paths, args.data_root)
+        test_paths = original_paths(args.cache_dir, dataset_meta, dataset_root, test_paths, args.data_root)
+        source = "original photos"
     rng = np.random.default_rng(seed)
     picks = np.sort(rng.choice(len(val_paths), size=min(args.check_images, len(val_paths)), replace=False))
     reloaded = classifier.predict_proba([val_paths[index] for index in picks])
     inference_check = {
         "images": int(len(picks)),
+        "source": source,
         "top1_agreement": float(np.mean(reloaded.argmax(axis=1) == val_probabilities[picks].argmax(axis=1))),
         "max_probability_difference": float(np.max(np.abs(reloaded - val_probabilities[picks]))),
-        "note": "small differences come from re-encoding the cached JPEG during preprocessing",
+        "note": "small differences come from re-encoding JPEGs (and, on cached images, from running the "
+        "background step on an image that was already processed)",
     }
-    print(f"Inference check on {inference_check['images']} validation images: {inference_check}")
+    print(f"Inference check on {inference_check['images']} validation {source}: {inference_check}")
     if inference_check["top1_agreement"] < 0.95:
         print("WARNING: the saved model's inference path disagrees with the evaluation; check preprocessing")
-    test_paths = [path for path, _ in eval_loaders["test"].dataset.samples]
-    latency = cpu_latency(classifier, test_paths, int(config["evaluation"]["latency_samples"]))
+    latency = {
+        **cpu_latency(classifier, test_paths, int(config["evaluation"]["latency_samples"])),
+        "source": source,
+        "background_providers": background_providers,
+    }
+    if any("CUDA" in provider for provider in background_providers):
+        print("WARNING: background removal ran on the GPU, so the latency is not a CPU measurement")
 
     # Results
     summary = {
@@ -410,7 +480,7 @@ def main() -> None:
         "smoke_test": bool(args.smoke_test),
         "shared_config": config,
     }
-    result_dir = Path(args.results_dir) / model_name / f"seed_{seed}{suffix}"
+    result_dir = Path(args.results_dir) / final["name"] / f"seed_{seed}{suffix}"
     write_json(result_dir / "history.json", training["history"])
     write_json(result_dir / "summary.json", summary)
     write_json(result_dir / "model.json", metadata)

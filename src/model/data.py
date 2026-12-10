@@ -115,8 +115,12 @@ def prepare_full_cache(
     expected_seed: int,
     expected_image_size: int,
     expected_pad_color: list[int],
+    expected_background: dict[str, Any] | None = None,
 ) -> tuple[Path, dict[str, Any]]:
     """Verify and extract the single 15-class archive written by 02_make_cache.
+
+    `expected_background` is the config's data.background_removal block (None =
+    no background removal); the cache must have been built with the same settings.
 
     Returns the extracted folder (<split>/<class>/<id>.jpg) and a dataset
     metadata dict with the same "labels" and "counts" keys as one group of the
@@ -143,6 +147,12 @@ def prepare_full_cache(
     if list(metadata["pad_color"]) != list(expected_pad_color):
         raise ValueError(
             f"Cache pad color is {metadata['pad_color']}, but the protocol expects {expected_pad_color}"
+        )
+    cache_background = background_settings_key(metadata.get("background_removal"))
+    if cache_background != background_settings_key(expected_background):
+        raise ValueError(
+            f"Cache background removal is {cache_background}, but the configuration expects "
+            f"{background_settings_key(expected_background)}"
         )
 
     labels = {name: int(label) for name, label in metadata["labels"].items()}
@@ -181,8 +191,20 @@ def prepare_full_cache(
         "zip": archive["zip"],
         "zip_sha256": expected_hash,
         "splits_csv_sha256": metadata["splits_csv_sha256"],
+        "background_removal": metadata.get("background_removal"),
     }
     return dataset_root, dataset_meta
+
+
+def background_settings_key(values: dict[str, Any] | None) -> dict[str, Any] | None:
+    """The settings that change the images (ignores extra details such as versions or counts)."""
+    if not values:
+        return None
+    return {
+        "model": str(values["model"]),
+        "post_process_mask": bool(values.get("post_process_mask", False)),
+        "min_foreground": float(values.get("min_foreground", 0.02)),
+    }
 
 
 class PCALighting:

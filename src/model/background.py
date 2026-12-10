@@ -77,12 +77,17 @@ def apply_mask(image: Image.Image, mask: Image.Image, color, min_foreground: flo
 class BackgroundRemover:
     """A loaded rembg model plus the settings it must be used with."""
 
-    def __init__(self, settings: BackgroundSettings, session: Any = None):
+    def __init__(self, settings: BackgroundSettings, session: Any = None, providers: list[str] | None = None):
+        """`providers` (e.g. ["CPUExecutionProvider"]) is passed to rembg; check `.providers` for what it used."""
         self.settings = settings
         if session is None:
-            from rembg import new_session  # imported here so rembg is only needed when used
-
-            session = new_session(settings.model)
+            try:
+                from rembg import new_session  # imported here so rembg is only needed when used
+            except ImportError as error:
+                raise ImportError(
+                    "Background removal needs rembg: pip install \"rembg[cpu]\" (or \"rembg[gpu]\" on a GPU runtime)"
+                ) from error
+            session = new_session(settings.model, providers=providers) if providers else new_session(settings.model)
         self.session = session
 
     @property

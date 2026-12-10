@@ -14,7 +14,10 @@ Usage:
     classifier = load_final_model("/content/drive/MyDrive/CSE_Capstone_Data/final_model/efficientnet_b0_15class")
     result = classifier.predict("photo.jpg")      # path, bytes, file object or PIL image
     # {"predictions": [{"mineral": "quartz", "confidence": 0.71, "group": "high"}, ...3 entries],
-    #  "low_confidence": False, "threshold": 0.43}
+    #  "low_confidence": False, "threshold": 0.43, "background_removed": True}
+
+If model.json lists background removal (preprocessing.background_removal), the
+same rembg model runs on every photo first; rembg must then be installed.
 """
 
 from __future__ import annotations
@@ -29,11 +32,12 @@ import torch
 from torch import nn
 from torchvision import transforms
 
+from .background import BackgroundRemover, BackgroundSettings
 from .data import sha256_file
 from .features import split_backbone
 from .final_head import head_probabilities, top_k_predictions
 from .models import build_model
-from .preprocess import ImageSource, letterbox, open_image
+from .preprocess import ImageSource, open_image, prepare_image
 
 
 FORMAT_VERSION = 1
@@ -102,8 +106,16 @@ def load_metadata(directory: str | Path) -> dict[str, Any]:
     return metadata
 
 
-def load_final_model(directory: str | Path, device: str | torch.device = "cpu") -> "MineralClassifier":
-    """Load a saved final model, checking both files against their recorded SHA-256."""
+def load_final_model(
+    directory: str | Path,
+    device: str | torch.device = "cpu",
+    background_providers: list[str] | None = None,
+) -> "MineralClassifier":
+    """Load a saved final model, checking both files against their recorded SHA-256.
+
+    `background_providers` (e.g. ["CPUExecutionProvider"]) chooses where rembg runs;
+    by default ONNX Runtime uses the GPU when one is available.
+    """
     directory = Path(directory)
     metadata = load_metadata(directory)
     for name in (NETWORK_FILE, HEAD_FILE):
@@ -118,14 +130,24 @@ def load_final_model(directory: str | Path, device: str | torch.device = "cpu") 
     backbone, _ = split_backbone(metadata["model_name"], network)
     with np.load(directory / HEAD_FILE, allow_pickle=False) as stored:
         head_arrays = {key: stored[key] for key in stored.files}
-    return MineralClassifier(backbone, head_arrays, metadata, device)
+    settings = BackgroundSettings.from_dict(metadata["preprocessing"].get("background_removal"))
+    background = BackgroundRemover(settings, providers=background_providers) if settings else None
+    return MineralClassifier(backbone, head_arrays, metadata, device, background)
 
 
 class MineralClassifier:
     """Network backbone + PCA/logistic-regression head, with the evaluation preprocessing."""
 
-    def __init__(self, backbone: nn.Module, head_arrays: dict[str, np.ndarray], metadata: dict[str, Any], device):
+    def __init__(
+        self,
+        backbone: nn.Module,
+        head_arrays: dict[str, np.ndarray],
+        metadata: dict[str, Any],
+        device,
+        background: BackgroundRemover | None = None,
+    ):
         self.device = torch.device(device)
+        self.background = background
         self.backbone = backbone.to(self.device).eval()
         self.head_arrays = head_arrays
         self.metadata = metadata
@@ -145,9 +167,12 @@ class MineralClassifier:
             ]
         )
 
-    def preprocess(self, source: ImageSource) -> torch.Tensor:
-        image = letterbox(open_image(source), self.image_size, self.pad_color, self.jpeg_quality)
-        return self.to_tensor(image)
+    def preprocess(self, source: ImageSource) -> tuple[torch.Tensor, dict[str, Any]]:
+        """(normalized tensor, {"background_removed", "foreground_share"}) for one photo."""
+        image, info = prepare_image(
+            open_image(source), self.image_size, self.pad_color, self.jpeg_quality, self.background
+        )
+        return self.to_tensor(image), info
 
     @torch.inference_mode()
     def embed(self, batch: torch.Tensor) -> np.ndarray:
@@ -156,21 +181,31 @@ class MineralClassifier:
 
     def predict_proba(self, sources: Iterable[ImageSource], batch_size: int = 32) -> np.ndarray:
         """Class probabilities, one row per image, columns in `self.classes` order."""
+        return self._predict(sources, batch_size)[0]
+
+    def _predict(self, sources: Iterable[ImageSource], batch_size: int = 32) -> tuple[np.ndarray, list[dict]]:
         sources = list(sources)
-        rows = []
+        rows, infos = [], []
         for start in range(0, len(sources), batch_size):
-            batch = torch.stack([self.preprocess(source) for source in sources[start : start + batch_size]])
+            prepared = [self.preprocess(source) for source in sources[start : start + batch_size]]
+            infos.extend(info for _, info in prepared)
+            batch = torch.stack([tensor for tensor, _ in prepared])
             rows.append(head_probabilities(self.head_arrays, self.embed(batch)))
         if not rows:
-            return np.zeros((0, len(self.classes)))
-        return np.concatenate(rows)
+            return np.zeros((0, len(self.classes))), []
+        return np.concatenate(rows), infos
 
     def predict(self, source: ImageSource, top_k: int = 3) -> dict[str, Any]:
         """The `top_k` most likely minerals with their confidence, and the low-confidence flag."""
         return self.predict_batch([source], top_k)[0]
 
     def predict_batch(self, sources: Iterable[ImageSource], top_k: int = 3) -> list[dict[str, Any]]:
-        probabilities = self.predict_proba(sources)
+        probabilities, infos = self._predict(sources)
         return [
-            top_k_predictions(row, self.classes, self.group_of, self.threshold, top_k) for row in probabilities
+            {
+                **top_k_predictions(row, self.classes, self.group_of, self.threshold, top_k),
+                # None: this model uses no background removal; False: nothing was found, so the photo was used as is.
+                "background_removed": info["background_removed"] if self.background is not None else None,
+            }
+            for row, info in zip(probabilities, infos)
         ]

@@ -9,6 +9,7 @@ tests need torch and torchvision and are skipped where those are missing
 import importlib.util
 import io
 import json
+import sys
 import tempfile
 import unittest
 import zipfile
@@ -31,6 +32,7 @@ from model.preprocess import letterbox, open_image
 
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 HAS_TORCH = importlib.util.find_spec("torch") is not None and importlib.util.find_spec("torchvision") is not None
 PAD = [124, 116, 104]
 GROUPS = {
@@ -153,9 +155,14 @@ class FinalConfigTests(unittest.TestCase):
         self.assertEqual(final["final_model"]["model"], "efficientnet_b0")
         self.assertEqual(final["data"]["augmentation"]["pca_color"]["alpha_std"], 0.1)
         self.assertEqual(final["final_model"]["confidence"]["target_accuracy"], 0.8)
+        self.assertEqual(final["data"]["background_removal"]["model"], "u2net")
         final = json.loads(json.dumps(final))
         for key in ("final_model", "protocol_version"):
             del final[key]
+        del final["data"]["background_removal"]
+        # The final model trains longer: the first 20-epoch run was still improving at the end.
+        self.assertEqual(final["training"]["epochs"], 40)
+        final["training"]["epochs"] = color["training"]["epochs"]
         del color["experiment"], color["protocol_version"]
         self.assertEqual(final, color)
 
@@ -240,6 +247,24 @@ class DatasetBuildTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             prepare_full_cache(self.folder, cache_meta, splits_meta, self.folder / "extract", 42, 224, PAD)
 
+    def test_rejects_cache_with_other_background_removal(self):
+        from model.data import prepare_full_cache
+
+        cache_meta, splits_meta = make_tiny_archive(self.folder)
+        expected = {"model": "u2net", "post_process_mask": False, "min_foreground": 0.02}
+        # The cache was built without background removal
+        with self.assertRaises(ValueError):
+            prepare_full_cache(self.folder, cache_meta, splits_meta, self.folder / "extract", 42, 224, PAD, expected)
+        meta = json.loads(cache_meta.read_text())
+        meta["background_removal"] = {**expected, "rembg_version": "x", "n_original_kept": 3}   # extra details are ignored
+        cache_meta.write_text(json.dumps(meta))
+        _, dataset_meta = prepare_full_cache(self.folder, cache_meta, splits_meta, self.folder / "extract", 42, 224, PAD, expected)
+        self.assertEqual(dataset_meta["background_removal"]["model"], "u2net")
+        with self.assertRaises(ValueError):
+            prepare_full_cache(
+                self.folder, cache_meta, splits_meta, self.folder / "extract", 42, 224, PAD, {**expected, "model": "isnet-general-use"}
+            )
+
     def test_rejects_per_group_cache_metadata(self):
         from model.data import prepare_full_cache
 
@@ -298,6 +323,7 @@ class SaveLoadInferenceTests(unittest.TestCase):
         self.assertEqual(confidences, sorted(confidences, reverse=True))
         self.assertTrue(all(p["mineral"] in CLASSES and p["group"] == GROUP_OF[p["mineral"]] for p in result["predictions"]))
         self.assertFalse(result["low_confidence"])
+        self.assertIsNone(result["background_removed"])          # this model uses no background removal
         probabilities = classifier.predict_proba([image])
         self.assertEqual(probabilities.shape, (1, 15))
         self.assertAlmostEqual(float(probabilities.sum()), 1.0, places=6)
@@ -305,6 +331,22 @@ class SaveLoadInferenceTests(unittest.TestCase):
         buffer = io.BytesIO()
         image.save(buffer, format="PNG")
         np.testing.assert_allclose(classifier.predict_proba([buffer.getvalue()]), probabilities, atol=1e-6)
+
+    def test_background_removal_runs_before_prediction(self):
+        from test_background import CenterBoxRemover
+
+        from model.final_model import MineralClassifier, load_final_model
+
+        plain = load_final_model(self.save(0.0))
+        remover = CenterBoxRemover(side_share=0.5)
+        classifier = MineralClassifier(plain.backbone, plain.head_arrays, plain.metadata, "cpu", remover)
+        image = Image.new("RGB", (300, 200), (200, 60, 60))
+        result = classifier.predict(image)
+        self.assertTrue(result["background_removed"])
+        self.assertEqual(remover.seen_sizes, [(300, 200)])
+        tensor, info = classifier.preprocess(image)
+        self.assertEqual(tuple(tensor.shape), (3, 224, 224))
+        self.assertAlmostEqual(info["foreground_share"], 0.25, places=2)
 
     def test_low_confidence_flag(self):
         from model.final_model import load_final_model

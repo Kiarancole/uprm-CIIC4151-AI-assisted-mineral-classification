@@ -88,6 +88,12 @@ def validate_final_config(config: dict[str, Any]) -> None:
         raise ValueError("final_model.confidence.target_accuracy must be in (0, 1]")
     if int(final.get("top_k", 3)) < 1:
         raise ValueError("final_model.top_k must be at least 1")
+    background = config["data"].get("background_removal")
+    if background is not None:
+        if not isinstance(background.get("model"), str) or not background["model"]:
+            raise ValueError("data.background_removal.model must name a rembg model (e.g. 'u2net')")
+        if not 0.0 <= float(background.get("min_foreground", 0.02)) < 1.0:
+            raise ValueError("data.background_removal.min_foreground must be in [0, 1)")
     pca_color = config["data"]["augmentation"].get("pca_color")
     if not pca_color or float(pca_color["alpha_std"]) <= 0:
         raise ValueError("The final model trains with PCA color augmentation (data.augmentation.pca_color)")

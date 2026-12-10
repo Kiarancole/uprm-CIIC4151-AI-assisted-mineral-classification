@@ -1,7 +1,7 @@
 {
   "final_model": {
-    "name": "efficientnet_b0_15class",
-    "description": "EfficientNet-B0 trained from scratch on all 15 classes with PCA color augmentation; final layer replaced by standardize -> PCA -> class-balanced logistic regression fitted on the embeddings",
+    "name": "efficientnet_b0_15class_u2net",
+    "description": "EfficientNet-B0 trained from scratch on all 15 classes, backgrounds removed with rembg u2net, with PCA color augmentation; final layer replaced by standardize -> PCA -> class-balanced logistic regression fitted on the embeddings",
     "model": "efficientnet_b0",
     "head": {
       "components": [
@@ -51,6 +51,12 @@
       116,
       104
     ],
+    "background_removal": {
+      "model": "u2net",
+      "post_process_mask": false,
+      "min_foreground": 0.02,
+      "note": "rembg model run on every image before the letterbox, in 02_make_cache and at inference; chosen in 02a (u2net fits the 3 s CPU target)"
+    },
     "normalization_mean": [
       0.485,
       0.456,
@@ -78,7 +84,7 @@
     }
   },
   "training": {
-    "epochs": 20,
+    "epochs": 40,
     "optimizer": "adamw",
     "learning_rate": 0.001,
     "weight_decay": 0.0001,
