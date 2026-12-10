@@ -65,6 +65,40 @@ def validate_config(config: dict[str, Any]) -> None:
         raise ValueError("priority_weights must add up to 1.0")
 
 
+def load_final_config(path: str | Path) -> dict[str, Any]:
+    """Load configs/final_model.json: the shared protocol plus a final_model block."""
+    config = load_config(path)
+    validate_final_config(config)
+    return config
+
+
+def validate_final_config(config: dict[str, Any]) -> None:
+    final = config.get("final_model")
+    if not final:
+        raise ValueError("The final model configuration needs a 'final_model' block")
+    if final.get("model") not in SUPPORTED_MODELS:
+        raise ValueError(f"final_model.model must be one of {sorted(SUPPORTED_MODELS)}")
+    components = final["head"]["components"]
+    if not components or any(int(value) <= 0 for value in components):
+        raise ValueError("final_model.head.components must be a non-empty list of positive integers")
+    if not final["head"]["C"] or any(float(value) <= 0 for value in final["head"]["C"]):
+        raise ValueError("final_model.head.C must be a non-empty list of positive numbers")
+    target = float(final["confidence"]["target_accuracy"])
+    if not 0.0 < target <= 1.0:
+        raise ValueError("final_model.confidence.target_accuracy must be in (0, 1]")
+    if int(final.get("top_k", 3)) < 1:
+        raise ValueError("final_model.top_k must be at least 1")
+    background = config["data"].get("background_removal")
+    if background is not None:
+        if not isinstance(background.get("model"), str) or not background["model"]:
+            raise ValueError("data.background_removal.model must name a rembg model (e.g. 'u2net')")
+        if not 0.0 <= float(background.get("min_foreground", 0.02)) < 1.0:
+            raise ValueError("data.background_removal.min_foreground must be in [0, 1)")
+    pca_color = config["data"]["augmentation"].get("pca_color")
+    if not pca_color or float(pca_color["alpha_std"]) <= 0:
+        raise ValueError("The final model trains with PCA color augmentation (data.augmentation.pca_color)")
+
+
 def smoke_test_config(config: dict[str, Any]) -> dict[str, Any]:
     """Return a copy for pipeline verification, never for official results."""
     updated = deepcopy(config)

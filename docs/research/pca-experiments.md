@@ -54,3 +54,7 @@ The control separates the effect of PCA from the effect of simply re-fitting the
 - Retraining experiments save checkpoints under `<checkpoint-dir>/experiments/<experiment>/`, so the preliminary `best_model.pt` files cannot be overwritten.
 - Experiments that reuse a checkpoint verify its SHA-256 against the source `summary.json` and re-compute its test macro F1 before using it.
 - The preliminary config, protocol, and `run_preliminary.py` are unchanged. Without a `pca_color` entry, the data pipeline behaves exactly as before.
+
+## Final model
+
+Both changes (PCA color augmentation and the PCA + logistic regression head) are combined in the single 15-class model; see [`docs/final-model.md`](../final-model.md).

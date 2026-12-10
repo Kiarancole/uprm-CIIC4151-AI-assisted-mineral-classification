@@ -138,38 +138,23 @@ def cpu_latency(model: nn.Module, loader, sample_limit: int) -> dict[str, float]
     }
 
 
-def run_group(
+def fit_network(
     *,
-    model_name: str,
-    group: str,
+    model: nn.Module,
+    loaders: dict,
+    class_names: list[str],
+    class_weights: torch.Tensor,
     config: dict[str, Any],
-    cache_dir: str | Path,
-    cache_meta_path: str | Path,
-    splits_meta_path: str | Path,
-    extract_root: str | Path,
-    results_root: str | Path,
-    checkpoint_root: str | Path,
+    device: torch.device,
+    checkpoint_path: Path,
 ) -> dict[str, Any]:
-    seed = int(config["seed"])
-    seed_everything(seed)
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    group_root, group_meta = prepare_group_cache(
-        cache_dir,
-        cache_meta_path,
-        splits_meta_path,
-        extract_root,
-        group,
-        expected_seed=seed,
-        expected_image_size=int(config["data"]["image_size"]),
-        expected_pad_color=list(config["data"]["cache_pad_color"]),
-    )
-    loaders, class_names, class_weights = build_dataloaders(group_root, group_meta, config)
+    """Train for the configured epochs and keep the best validation checkpoint.
 
-    # build_model always passes weights=None, so this is random initialization.
-    model = build_model(model_name, num_classes=len(class_names)).to(device)
-    complexity = count_parameters(model)
+    Only the train and val loaders are used; the test split is never touched
+    here. Returns the history and the best epoch's validation macro F1.
+    """
     training = config["training"]
-    # Cross-entropy compares the five output scores with the correct mineral.
+    # Cross-entropy compares the output scores with the correct mineral.
     # Class weights compensate for unequal numbers of training images.
     criterion = nn.CrossEntropyLoss(weight=class_weights.to(device))
     optimizer = AdamW(
@@ -182,12 +167,7 @@ def run_group(
     scheduler = CosineAnnealingLR(optimizer, T_max=epochs)
     mixed_precision = bool(training["mixed_precision"] and device.type == "cuda")
     scaler = torch.amp.GradScaler("cuda", enabled=mixed_precision)
-
-    run_directory = f"seed_{seed}_smoke" if config.get("smoke_test") else f"seed_{seed}"
-    result_dir = Path(results_root) / model_name / group / run_directory
-    checkpoint_dir = Path(checkpoint_root) / model_name / group / run_directory
-    checkpoint_dir.mkdir(parents=True, exist_ok=True)
-    checkpoint_path = checkpoint_dir / "best_model.pt"
+    checkpoint_path.parent.mkdir(parents=True, exist_ok=True)
 
     history = []
     best_macro_f1 = -1.0
@@ -220,7 +200,63 @@ def run_group(
             best_epoch = epoch
             torch.save(model.state_dict(), checkpoint_path)
 
-    training_seconds = time.perf_counter() - started
+    return {
+        "history": history,
+        "best_epoch": best_epoch,
+        "best_validation_macro_f1": best_macro_f1,
+        "training_seconds": time.perf_counter() - started,
+    }
+
+
+def run_group(
+    *,
+    model_name: str,
+    group: str,
+    config: dict[str, Any],
+    cache_dir: str | Path,
+    cache_meta_path: str | Path,
+    splits_meta_path: str | Path,
+    extract_root: str | Path,
+    results_root: str | Path,
+    checkpoint_root: str | Path,
+) -> dict[str, Any]:
+    seed = int(config["seed"])
+    seed_everything(seed)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    group_root, group_meta = prepare_group_cache(
+        cache_dir,
+        cache_meta_path,
+        splits_meta_path,
+        extract_root,
+        group,
+        expected_seed=seed,
+        expected_image_size=int(config["data"]["image_size"]),
+        expected_pad_color=list(config["data"]["cache_pad_color"]),
+    )
+    loaders, class_names, class_weights = build_dataloaders(group_root, group_meta, config)
+
+    # build_model always passes weights=None, so this is random initialization.
+    model = build_model(model_name, num_classes=len(class_names)).to(device)
+    complexity = count_parameters(model)
+
+    run_directory = f"seed_{seed}_smoke" if config.get("smoke_test") else f"seed_{seed}"
+    result_dir = Path(results_root) / model_name / group / run_directory
+    checkpoint_dir = Path(checkpoint_root) / model_name / group / run_directory
+    checkpoint_path = checkpoint_dir / "best_model.pt"
+
+    fitted = fit_network(
+        model=model,
+        loaders=loaders,
+        class_names=class_names,
+        class_weights=class_weights,
+        config=config,
+        device=device,
+        checkpoint_path=checkpoint_path,
+    )
+    history = fitted["history"]
+    best_epoch = fitted["best_epoch"]
+    best_macro_f1 = fitted["best_validation_macro_f1"]
+    training_seconds = fitted["training_seconds"]
     # Evaluate the held-out test split once using the best validation checkpoint,
     # rather than whichever epoch happened to finish last.
     model.load_state_dict(torch.load(checkpoint_path, map_location=device, weights_only=True))

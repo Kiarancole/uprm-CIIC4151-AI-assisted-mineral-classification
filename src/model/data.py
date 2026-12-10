@@ -1,4 +1,8 @@
-"""Verify, extract, and load the shared 224x224 group caches."""
+"""Verify, extract, and load the shared 224x224 caches.
+
+prepare_group_cache: one archive per priority group (preliminary protocol).
+prepare_full_cache:  one archive with all 15 classes (final model).
+"""
 
 from __future__ import annotations
 
@@ -101,6 +105,106 @@ def prepare_group_cache(
         complete_marker.touch()
 
     return group_root, group_meta
+
+
+def prepare_full_cache(
+    cache_dir: str | Path,
+    cache_meta_path: str | Path,
+    splits_meta_path: str | Path,
+    extract_root: str | Path,
+    expected_seed: int,
+    expected_image_size: int,
+    expected_pad_color: list[int],
+    expected_background: dict[str, Any] | None = None,
+) -> tuple[Path, dict[str, Any]]:
+    """Verify and extract the single 15-class archive written by 02_make_cache.
+
+    `expected_background` is the config's data.background_removal block (None =
+    no background removal); the cache must have been built with the same settings.
+
+    Returns the extracted folder (<split>/<class>/<id>.jpg) and a dataset
+    metadata dict with the same "labels" and "counts" keys as one group of the
+    per-group cache, so build_dataloaders and build_evaluation_loaders accept it
+    unchanged. "groups" maps each priority group to its minerals.
+    """
+    metadata = load_cache_metadata(cache_meta_path)
+    splits_metadata = load_cache_metadata(splits_meta_path)
+    if "archive" not in metadata:
+        raise ValueError(
+            f"{cache_meta_path} is a per-group cache. The 15-class model needs the metadata of the "
+            "single archive (notebooks/cache_224_v2/cache_meta.json)."
+        )
+    if int(splits_metadata["seed"]) != expected_seed:
+        raise ValueError(
+            f"Dataset split seed is {splits_metadata['seed']}, but the protocol expects {expected_seed}"
+        )
+    if metadata["splits_csv_sha256"] != splits_metadata["splits_csv_sha256"]:
+        raise ValueError("Cache metadata was created from a different splits.csv file")
+    if int(metadata["img_size"]) != expected_image_size:
+        raise ValueError(
+            f"Cache image size is {metadata['img_size']}, but the protocol expects {expected_image_size}"
+        )
+    if list(metadata["pad_color"]) != list(expected_pad_color):
+        raise ValueError(
+            f"Cache pad color is {metadata['pad_color']}, but the protocol expects {expected_pad_color}"
+        )
+    cache_background = background_settings_key(metadata.get("background_removal"))
+    if cache_background != background_settings_key(expected_background):
+        raise ValueError(
+            f"Cache background removal is {cache_background}, but the configuration expects "
+            f"{background_settings_key(expected_background)}"
+        )
+
+    labels = {name: int(label) for name, label in metadata["labels"].items()}
+    # Labels must be 0..N-1 in alphabetical order, the order ImageFolder uses.
+    if labels != {name: index for index, name in enumerate(sorted(labels))}:
+        raise ValueError(f"Cache labels are not 0..N-1 in alphabetical order: {labels}")
+    groups = {group: sorted(classes) for group, classes in splits_metadata["groups"].items()}
+    if {group: sorted(classes) for group, classes in metadata["groups"].items()} != groups:
+        raise ValueError("Cache and split metadata disagree about the priority groups")
+    grouped = sorted(name for classes in groups.values() for name in classes)
+    if grouped != sorted(labels):
+        raise ValueError(f"Every class must belong to exactly one group; classes {sorted(labels)}, grouped {grouped}")
+
+    archive = metadata["archive"]
+    zip_path = Path(cache_dir) / archive["zip"]
+    if not zip_path.is_file():
+        raise FileNotFoundError(f"Cache archive not found: {zip_path}")
+    actual_hash = sha256_file(zip_path)
+    expected_hash = archive["zip_sha256"]
+    if actual_hash != expected_hash:
+        raise ValueError(f"Checksum mismatch for {zip_path.name}: expected {expected_hash}, found {actual_hash}")
+
+    dataset_root = Path(extract_root) / Path(archive["zip"]).stem
+    complete_marker = dataset_root / f".complete-{expected_hash}"
+    if not complete_marker.exists():
+        if dataset_root.exists():
+            shutil.rmtree(dataset_root)
+        dataset_root.mkdir(parents=True, exist_ok=True)
+        _safe_extract(zip_path, dataset_root)
+        complete_marker.touch()
+
+    dataset_meta = {
+        "labels": labels,
+        "counts": {split: int(count) for split, count in archive["counts"].items()},
+        "groups": groups,
+        "zip": archive["zip"],
+        "zip_sha256": expected_hash,
+        "splits_csv_sha256": metadata["splits_csv_sha256"],
+        "background_removal": metadata.get("background_removal"),
+    }
+    return dataset_root, dataset_meta
+
+
+def background_settings_key(values: dict[str, Any] | None) -> dict[str, Any] | None:
+    """The settings that change the images (ignores extra details such as versions or counts)."""
+    if not values:
+        return None
+    return {
+        "model": str(values["model"]),
+        "post_process_mask": bool(values.get("post_process_mask", False)),
+        "min_foreground": float(values.get("min_foreground", 0.02)),
+    }
 
 
 class PCALighting:

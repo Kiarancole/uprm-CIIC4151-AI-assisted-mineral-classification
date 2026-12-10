@@ -71,6 +71,22 @@ def classification_metrics(
     }
 
 
+def group_macro_f1(per_class: dict[str, dict[str, float]], groups: dict[str, list[str]]) -> dict[str, float]:
+    """Macro F1 of each priority group, from the per-class F1 of one model.
+
+    With a single 15-class model, each class's F1 already includes mistakes into
+    minerals of other groups (e.g. quartz predicted as calcite), so these values
+    are not directly comparable with the old one-model-per-group results.
+    """
+    result = {}
+    for group, classes in groups.items():
+        missing = [name for name in classes if name not in per_class]
+        if missing:
+            raise ValueError(f"Group {group!r} has classes without metrics: {missing}")
+        result[group] = float(np.mean([per_class[name]["f1"] for name in classes]))
+    return result
+
+
 def priority_weighted_score(group_macro_f1: dict[str, float], weights: dict[str, float]) -> float:
     """Combine group macro F1 values using the proposal's priority weights."""
     missing = set(weights) - set(group_macro_f1)
