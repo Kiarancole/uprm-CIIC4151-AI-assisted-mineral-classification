@@ -1,0 +1,156 @@
+{
+  "classes": [
+    "azurite",
+    "baryte",
+    "beryl",
+    "calcite",
+    "cerussite",
+    "copper",
+    "fluorite",
+    "gypsum",
+    "hematite",
+    "malachite",
+    "pyrite",
+    "pyromorphite",
+    "quartz",
+    "smithsonite",
+    "wulfenite"
+  ],
+  "color_statistics": {
+    "eigenvectors": [
+      [
+        0.5862612069945161,
+        -0.6325903422886782,
+        -0.5060901658957883
+      ],
+      [
+        0.5914635513357944,
+        -0.09266753695030722,
+        0.8009891354049776
+      ],
+      [
+        0.5535961204836823,
+        0.7689227441288603,
+        -0.319826748329091
+      ]
+    ],
+    "explained_variance_ratio": [
+      0.8552528907435193,
+      0.12032802849183541,
+      0.0244190807646453
+    ],
+    "images_sampled": 2000,
+    "standard_deviations": [
+      0.3378792438265456,
+      0.12673531211490588,
+      0.05709247807866749
+    ]
+  },
+  "confidence": {
+    "rule": "lowest threshold where validation predictions with confidence >= threshold reach the target accuracy",
+    "target_accuracy": 0.8,
+    "target_reached": true,
+    "threshold": 0.686067536295248,
+    "val_accepted_expected": 2601,
+    "val_accuracy_flagged": 0.32571428571428573,
+    "val_accuracy_not_flagged": 0.800076893502499,
+    "val_count": 7151,
+    "val_coverage": 0.3637253530974689,
+    "val_flagged_count": 4550,
+    "val_flagged_share": 0.6362746469025311
+  },
+  "confidence_threshold": 0.686067536295248,
+  "created_utc": "2026-12-11T16:05:32+00:00",
+  "data": {
+    "cache_zip": "all15_224.zip",
+    "cache_zip_sha256": "5852362ca40e9dcffed302da4d9f728f1496db6d74fb693463787b6c97c1b663",
+    "counts": {
+      "test": 7157,
+      "train": 33389,
+      "val": 7151
+    },
+    "splits_csv_sha256": "48bae7c58d36a20a6448497d46acb36f18e363411e3e8903b8567859d033f9a6"
+  },
+  "git_commit": "30fc4bf4a1aff4bf54b3d886a10ff0fbc682cfc8",
+  "groups": {
+    "high": [
+      "baryte",
+      "beryl",
+      "copper",
+      "fluorite",
+      "quartz"
+    ],
+    "low": [
+      "calcite",
+      "gypsum",
+      "hematite",
+      "pyrite",
+      "wulfenite"
+    ],
+    "medium": [
+      "azurite",
+      "cerussite",
+      "malachite",
+      "pyromorphite",
+      "smithsonite"
+    ]
+  },
+  "head": {
+    "C": 0.1,
+    "n_components": 256,
+    "retained_variance": 0.9999961256980896,
+    "val_macro_f1": 0.5023091918013355
+  },
+  "model_name": "efficientnet_b0",
+  "name": "efficientnet_b0_15class_u2net",
+  "preprocessing": {
+    "background_removal": {
+      "library": "rembg",
+      "min_foreground": 0.02,
+      "model": "u2net",
+      "post_process_mask": false,
+      "rembg_version": "2.0.91"
+    },
+    "image_size": 224,
+    "jpeg_quality": 95,
+    "jpeg_subsampling": "4:4:4",
+    "normalization_mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "normalization_std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "pad_color": [
+      124,
+      116,
+      104
+    ],
+    "resize": "letterbox: EXIF rotate, long side to image_size (bicubic), centered, pad with pad_color"
+  },
+  "test_summary": {
+    "accuracy": 0.5067765823669135,
+    "expected_calibration_error": 0.0804206661193897,
+    "macro_f1": 0.5114806783074971,
+    "priority_weighted_score": 0.5115739531899779,
+    "top3_accuracy": 0.7702948162637977
+  },
+  "top_k": 3,
+  "training": {
+    "best_epoch": 37,
+    "best_validation_macro_f1": 0.4909626089088191,
+    "checkpoint_sha256": "d7eb3b110d4e1961d9961e0ac6e42ec2717ea84c0fd5660caaa6965d5687b6ab",
+    "protocol_version": "2.0-final",
+    "seed": 42
+  },
+  "versions": {
+    "numpy": "2.4.6",
+    "python": "3.13.18",
+    "scikit-learn": "1.6.1",
+    "torch": "2.14.1+cpu",
+    "torchvision": "0.29.1+cpu"
+  }
+}

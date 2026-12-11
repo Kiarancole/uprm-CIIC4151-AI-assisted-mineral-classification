@@ -1,0 +1,1523 @@
+{
+  "classes": [
+    "azurite",
+    "baryte",
+    "beryl",
+    "calcite",
+    "cerussite",
+    "copper",
+    "fluorite",
+    "gypsum",
+    "hematite",
+    "malachite",
+    "pyrite",
+    "pyromorphite",
+    "quartz",
+    "smithsonite",
+    "wulfenite"
+  ],
+  "color_statistics": {
+    "eigenvectors": [
+      [
+        0.5862612069945161,
+        -0.6325903422886782,
+        -0.5060901658957883
+      ],
+      [
+        0.5914635513357944,
+        -0.09266753695030722,
+        0.8009891354049776
+      ],
+      [
+        0.5535961204836823,
+        0.7689227441288603,
+        -0.319826748329091
+      ]
+    ],
+    "explained_variance_ratio": [
+      0.8552528907435193,
+      0.12032802849183541,
+      0.0244190807646453
+    ],
+    "images_sampled": 2000,
+    "standard_deviations": [
+      0.3378792438265456,
+      0.12673531211490588,
+      0.05709247807866749
+    ]
+  },
+  "confidence": {
+    "rule": "lowest threshold where validation predictions with confidence >= threshold reach the target accuracy",
+    "target_accuracy": 0.8,
+    "target_reached": true,
+    "threshold": 0.686067536295248,
+    "val_accepted_expected": 2601,
+    "val_accuracy_flagged": 0.32571428571428573,
+    "val_accuracy_not_flagged": 0.800076893502499,
+    "val_count": 7151,
+    "val_coverage": 0.3637253530974689,
+    "val_flagged_count": 4550,
+    "val_flagged_share": 0.6362746469025311
+  },
+  "cpu_inference_latency": {
+    "background_providers": [
+      "CPUExecutionProvider"
+    ],
+    "mean_seconds": 2.601519934300004,
+    "median_seconds": 2.4332200939993527,
+    "p95_seconds": 3.3557428472996436,
+    "samples": 100,
+    "source": "original photos"
+  },
+  "data": {
+    "cache_zip": "all15_224.zip",
+    "cache_zip_sha256": "5852362ca40e9dcffed302da4d9f728f1496db6d74fb693463787b6c97c1b663",
+    "counts": {
+      "test": 7157,
+      "train": 33389,
+      "val": 7151
+    },
+    "splits_csv_sha256": "48bae7c58d36a20a6448497d46acb36f18e363411e3e8903b8567859d033f9a6"
+  },
+  "final_model_dir": "/content/drive/MyDrive/CSE_Capstone_Data/final_model/efficientnet_b0_15class_u2net",
+  "git_commit": "30fc4bf4a1aff4bf54b3d886a10ff0fbc682cfc8",
+  "groups": {
+    "high": [
+      "baryte",
+      "beryl",
+      "copper",
+      "fluorite",
+      "quartz"
+    ],
+    "low": [
+      "calcite",
+      "gypsum",
+      "hematite",
+      "pyrite",
+      "wulfenite"
+    ],
+    "medium": [
+      "azurite",
+      "cerussite",
+      "malachite",
+      "pyromorphite",
+      "smithsonite"
+    ]
+  },
+  "head": {
+    "C": 0.1,
+    "n_components": 256,
+    "retained_variance": 0.9999961256980896,
+    "selection_rule": "highest validation macro F1; ties -> fewer components, then smaller C",
+    "selection_trials": [
+      {
+        "C": 0.01,
+        "n_components": 8,
+        "val_macro_f1": 0.4576209032020586
+      },
+      {
+        "C": 0.1,
+        "n_components": 8,
+        "val_macro_f1": 0.4578128338707867
+      },
+      {
+        "C": 1.0,
+        "n_components": 8,
+        "val_macro_f1": 0.4578654772089589
+      },
+      {
+        "C": 0.01,
+        "n_components": 16,
+        "val_macro_f1": 0.5011665188652286
+      },
+      {
+        "C": 0.1,
+        "n_components": 16,
+        "val_macro_f1": 0.5008546527675206
+      },
+      {
+        "C": 1.0,
+        "n_components": 16,
+        "val_macro_f1": 0.5013050865742047
+      },
+      {
+        "C": 0.01,
+        "n_components": 32,
+        "val_macro_f1": 0.5006973276722041
+      },
+      {
+        "C": 0.1,
+        "n_components": 32,
+        "val_macro_f1": 0.49976028130977107
+      },
+      {
+        "C": 1.0,
+        "n_components": 32,
+        "val_macro_f1": 0.49929273950542163
+      },
+      {
+        "C": 0.01,
+        "n_components": 64,
+        "val_macro_f1": 0.5012851549482654
+      },
+      {
+        "C": 0.1,
+        "n_components": 64,
+        "val_macro_f1": 0.4999203765071746
+      },
+      {
+        "C": 1.0,
+        "n_components": 64,
+        "val_macro_f1": 0.49793888616104753
+      },
+      {
+        "C": 0.01,
+        "n_components": 128,
+        "val_macro_f1": 0.5012187594043237
+      },
+      {
+        "C": 0.1,
+        "n_components": 128,
+        "val_macro_f1": 0.5023047844858822
+      },
+      {
+        "C": 1.0,
+        "n_components": 128,
+        "val_macro_f1": 0.49869610147261645
+      },
+      {
+        "C": 0.01,
+        "n_components": 256,
+        "val_macro_f1": 0.5012561065793917
+      },
+      {
+        "C": 0.1,
+        "n_components": 256,
+        "val_macro_f1": 0.5023091918013355
+      },
+      {
+        "C": 1.0,
+        "n_components": 256,
+        "val_macro_f1": 0.4983995898220593
+      },
+      {
+        "C": 0.01,
+        "n_components": 512,
+        "val_macro_f1": 0.5011557653298215
+      },
+      {
+        "C": 0.1,
+        "n_components": 512,
+        "val_macro_f1": 0.5022289531549402
+      },
+      {
+        "C": 1.0,
+        "n_components": 512,
+        "val_macro_f1": 0.49881134865381266
+      }
+    ],
+    "val_macro_f1": 0.5023091918013355
+  },
+  "inference_check": {
+    "images": 200,
+    "max_probability_difference": 0.019483363840098245,
+    "note": "small differences come from re-encoding JPEGs (and, on cached images, from running the background step on an image that was already processed)",
+    "source": "original photos",
+    "top1_agreement": 1.0
+  },
+  "issue": 24,
+  "model": "efficientnet_b0",
+  "name": "efficientnet_b0_15class_u2net",
+  "network_only_validation_metrics": {
+    "accuracy": 0.48664522444413366,
+    "confusion_matrix": [
+      [
+        331,
+        0,
+        2,
+        0,
+        2,
+        2,
+        8,
+        0,
+        12,
+        11,
+        2,
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        41,
+        17,
+        44,
+        40,
+        4,
+        18,
+        40,
+        14,
+        6,
+        34,
+        8,
+        16,
+        20,
+        24
+      ],
+      [
+        1,
+        15,
+        242,
+        12,
+        4,
+        6,
+        11,
+        9,
+        15,
+        20,
+        19,
+        4,
+        6,
+        16,
+        2
+      ],
+      [
+        6,
+        89,
+        24,
+        316,
+        88,
+        21,
+        34,
+        120,
+        39,
+        3,
+        66,
+        12,
+        66,
+        65,
+        38
+      ],
+      [
+        1,
+        14,
+        2,
+        18,
+        65,
+        4,
+        1,
+        24,
+        12,
+        3,
+        28,
+        7,
+        14,
+        8,
+        3
+      ],
+      [
+        1,
+        2,
+        0,
+        0,
+        5,
+        284,
+        2,
+        1,
+        27,
+        18,
+        24,
+        2,
+        4,
+        1,
+        2
+      ],
+      [
+        29,
+        57,
+        55,
+        46,
+        34,
+        9,
+        451,
+        33,
+        64,
+        26,
+        46,
+        13,
+        42,
+        64,
+        24
+      ],
+      [
+        2,
+        24,
+        7,
+        20,
+        24,
+        3,
+        5,
+        71,
+        6,
+        1,
+        19,
+        3,
+        12,
+        1,
+        3
+      ],
+      [
+        10,
+        0,
+        3,
+        2,
+        9,
+        29,
+        5,
+        8,
+        262,
+        2,
+        30,
+        0,
+        5,
+        3,
+        7
+      ],
+      [
+        6,
+        0,
+        7,
+        0,
+        0,
+        7,
+        8,
+        3,
+        9,
+        320,
+        4,
+        7,
+        1,
+        2,
+        2
+      ],
+      [
+        0,
+        3,
+        4,
+        2,
+        7,
+        15,
+        3,
+        8,
+        44,
+        2,
+        270,
+        5,
+        4,
+        3,
+        3
+      ],
+      [
+        0,
+        2,
+        1,
+        1,
+        13,
+        3,
+        4,
+        2,
+        3,
+        2,
+        3,
+        190,
+        1,
+        7,
+        22
+      ],
+      [
+        7,
+        84,
+        54,
+        155,
+        115,
+        27,
+        152,
+        125,
+        116,
+        6,
+        132,
+        13,
+        319,
+        47,
+        31
+      ],
+      [
+        2,
+        17,
+        11,
+        12,
+        12,
+        3,
+        9,
+        5,
+        5,
+        3,
+        6,
+        13,
+        4,
+        68,
+        7
+      ],
+      [
+        1,
+        11,
+        4,
+        7,
+        16,
+        7,
+        2,
+        10,
+        7,
+        1,
+        12,
+        36,
+        1,
+        8,
+        250
+      ]
+    ],
+    "expected_calibration_error": 0.0864308783522723,
+    "macro_f1": 0.4909626089088191,
+    "per_class": {
+      "azurite": {
+        "f1": 0.8586251621271076,
+        "precision": 0.8316582914572864,
+        "recall": 0.8873994638069705,
+        "support": 373
+      },
+      "baryte": {
+        "f1": 0.119533527696793,
+        "precision": 0.11420612813370473,
+        "recall": 0.12538226299694188,
+        "support": 327
+      },
+      "beryl": {
+        "f1": 0.5938650306748466,
+        "precision": 0.558891454965358,
+        "recall": 0.6335078534031413,
+        "support": 382
+      },
+      "calcite": {
+        "f1": 0.38964241676942046,
+        "precision": 0.49763779527559054,
+        "recall": 0.32016210739615,
+        "support": 987
+      },
+      "cerussite": {
+        "f1": 0.20376175548589343,
+        "precision": 0.1497695852534562,
+        "recall": 0.31862745098039214,
+        "support": 204
+      },
+      "copper": {
+        "f1": 0.71267252195734,
+        "precision": 0.6698113207547169,
+        "recall": 0.7613941018766756,
+        "support": 373
+      },
+      "fluorite": {
+        "f1": 0.5287221570926143,
+        "precision": 0.6325385694249649,
+        "recall": 0.45417925478348437,
+        "support": 993
+      },
+      "gypsum": {
+        "f1": 0.21515151515151515,
+        "precision": 0.15468409586056645,
+        "recall": 0.35323383084577115,
+        "support": 201
+      },
+      "hematite": {
+        "f1": 0.5188118811881188,
+        "precision": 0.4125984251968504,
+        "recall": 0.6986666666666667,
+        "support": 375
+      },
+      "malachite": {
+        "f1": 0.8,
+        "precision": 0.7547169811320755,
+        "recall": 0.851063829787234,
+        "support": 376
+      },
+      "pyrite": {
+        "f1": 0.5056179775280899,
+        "precision": 0.38848920863309355,
+        "recall": 0.7238605898123325,
+        "support": 373
+      },
+      "pyromorphite": {
+        "f1": 0.6701940035273368,
+        "precision": 0.6070287539936102,
+        "recall": 0.7480314960629921,
+        "support": 254
+      },
+      "quartz": {
+        "f1": 0.339542309739223,
+        "precision": 0.6431451612903226,
+        "recall": 0.2306579898770788,
+        "support": 1383
+      },
+      "smithsonite": {
+        "f1": 0.2769857433808554,
+        "precision": 0.21656050955414013,
+        "recall": 0.384180790960452,
+        "support": 177
+      },
+      "wulfenite": {
+        "f1": 0.6313131313131313,
+        "precision": 0.5966587112171837,
+        "recall": 0.6702412868632708,
+        "support": 373
+      }
+    },
+    "top3_accuracy": 0.7501048804363026,
+    "worst_class_recall": 0.12538226299694188
+  },
+  "seed": 42,
+  "shared_config": {
+    "data": {
+      "augmentation": {
+        "horizontal_flip_probability": 0.5,
+        "pca_color": {
+          "alpha_std": 0.1,
+          "computed_statistics": {
+            "eigenvectors": [
+              [
+                0.5862612069945159,
+                -0.6325903422886792,
+                -0.506090165895787
+              ],
+              [
+                0.5914635513357952,
+                -0.09266753695030461,
+                0.8009891354049773
+              ],
+              [
+                0.5535961204836813,
+                0.7689227441288596,
+                -0.319826748329094
+              ]
+            ],
+            "explained_variance_ratio": [
+              0.8552528907435186,
+              0.12032802849183531,
+              0.02441908076464594
+            ],
+            "images_sampled": 2000,
+            "standard_deviations": [
+              0.3378792438265456,
+              0.12673531211490585,
+              0.057092478078668255
+            ]
+          },
+          "pixels_per_image": 1024,
+          "sample_images": 2000
+        },
+        "rotation_degrees": 10,
+        "rotation_fill": [
+          124,
+          116,
+          104
+        ],
+        "vertical_flip_probability": 0.5
+      },
+      "background_removal": {
+        "min_foreground": 0.02,
+        "model": "u2net",
+        "note": "rembg model run on every image before the letterbox, in 02_make_cache and at inference; chosen in 02a (u2net fits the 3 s CPU target)",
+        "post_process_mask": false
+      },
+      "batch_size": 16,
+      "cache_pad_color": [
+        124,
+        116,
+        104
+      ],
+      "image_size": 224,
+      "normalization_mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "normalization_std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "num_workers": 2
+    },
+    "evaluation": {
+      "calibration_bins": 10,
+      "latency_samples": 100,
+      "top_k": [
+        1,
+        3
+      ]
+    },
+    "final_model": {
+      "confidence": {
+        "rule": "lowest threshold where validation predictions with top confidence >= threshold are at least target_accuracy correct",
+        "target_accuracy": 0.8
+      },
+      "description": "EfficientNet-B0 trained from scratch on all 15 classes, backgrounds removed with rembg u2net, with PCA color augmentation; final layer replaced by standardize -> PCA -> class-balanced logistic regression fitted on the embeddings",
+      "head": {
+        "C": [
+          0.01,
+          0.1,
+          1.0
+        ],
+        "components": [
+          8,
+          16,
+          32,
+          64,
+          128,
+          256,
+          512
+        ],
+        "selection": "highest validation macro F1; ties -> fewer components, then smaller C"
+      },
+      "model": "efficientnet_b0",
+      "name": "efficientnet_b0_15class_u2net",
+      "source_experiments": [
+        "pca_color",
+        "pca_head"
+      ],
+      "top_k": 3
+    },
+    "groups": [
+      "high",
+      "medium",
+      "low"
+    ],
+    "models": [
+      "resnet18",
+      "efficientnet_b0",
+      "efficientnet_b3"
+    ],
+    "priority_weights": {
+      "high": 0.5,
+      "low": 0.2,
+      "medium": 0.3
+    },
+    "protocol_version": "2.0-final",
+    "seed": 42,
+    "selection": {
+      "high_group_minimum_worst_class_recall": 0.7,
+      "pws_tie_margin": 0.02
+    },
+    "success_thresholds": {
+      "cpu_inference_mean_seconds_maximum": 3.0,
+      "cross_group_standard_deviation_maximum": 0.1,
+      "expected_calibration_error_maximum": 0.1,
+      "macro_f1_minimum": 0.8,
+      "per_class_precision_minimum": 0.8,
+      "per_class_recall_minimum": 0.8,
+      "top3_accuracy_minimum": 0.85
+    },
+    "training": {
+      "epochs": 40,
+      "learning_rate": 0.001,
+      "loss": "balanced_cross_entropy",
+      "mixed_precision": true,
+      "optimizer": "adamw",
+      "scheduler": "cosine",
+      "selection_metric": "macro_f1",
+      "weight_decay": 0.0001
+    }
+  },
+  "smoke_test": false,
+  "success_checks": {
+    "cpu_inference_mean_seconds": {
+      "passed": true,
+      "target": 3.0,
+      "value": 2.601519934300004
+    },
+    "cross_group_standard_deviation": {
+      "passed": true,
+      "target": 0.1,
+      "value": 0.052437560601020644
+    },
+    "expected_calibration_error": {
+      "passed": true,
+      "target": 0.1,
+      "value": 0.0804206661193897
+    },
+    "macro_f1": {
+      "passed": false,
+      "target": 0.8,
+      "value": 0.5114806783074971
+    },
+    "top3_accuracy": {
+      "passed": false,
+      "target": 0.85,
+      "value": 0.7702948162637977
+    }
+  },
+  "test": {
+    "cross_group_standard_deviation": 0.052437560601020644,
+    "group_macro_f1": {
+      "high": 0.48754020339542,
+      "low": 0.46266697965853576,
+      "medium": 0.5842348518685357
+    },
+    "low_confidence": {
+      "accuracy_flagged": 0.3283119184758529,
+      "accuracy_not_flagged": 0.811577752553916,
+      "coverage": 0.3692888081598435,
+      "flagged_count": 4514,
+      "flagged_share": 0.6307111918401564
+    },
+    "metrics": {
+      "accuracy": 0.5067765823669135,
+      "confusion_matrix": [
+        [
+          347,
+          1,
+          0,
+          0,
+          1,
+          3,
+          6,
+          2,
+          7,
+          5,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          56,
+          26,
+          35,
+          40,
+          10,
+          18,
+          40,
+          11,
+          3,
+          16,
+          5,
+          24,
+          22,
+          26
+        ],
+        [
+          1,
+          8,
+          245,
+          14,
+          6,
+          4,
+          25,
+          12,
+          7,
+          23,
+          9,
+          2,
+          9,
+          10,
+          5
+        ],
+        [
+          1,
+          88,
+          45,
+          312,
+          93,
+          13,
+          36,
+          120,
+          26,
+          4,
+          41,
+          10,
+          81,
+          78,
+          37
+        ],
+        [
+          1,
+          13,
+          4,
+          11,
+          88,
+          5,
+          6,
+          17,
+          14,
+          1,
+          10,
+          9,
+          7,
+          8,
+          11
+        ],
+        [
+          2,
+          4,
+          3,
+          1,
+          1,
+          303,
+          1,
+          3,
+          23,
+          9,
+          14,
+          2,
+          2,
+          4,
+          5
+        ],
+        [
+          20,
+          47,
+          42,
+          45,
+          35,
+          8,
+          518,
+          23,
+          35,
+          21,
+          29,
+          10,
+          68,
+          62,
+          27
+        ],
+        [
+          2,
+          24,
+          3,
+          24,
+          34,
+          0,
+          5,
+          66,
+          5,
+          2,
+          8,
+          2,
+          15,
+          11,
+          5
+        ],
+        [
+          6,
+          1,
+          6,
+          3,
+          11,
+          27,
+          7,
+          6,
+          250,
+          5,
+          27,
+          4,
+          8,
+          7,
+          7
+        ],
+        [
+          6,
+          0,
+          12,
+          0,
+          1,
+          4,
+          7,
+          1,
+          6,
+          323,
+          4,
+          4,
+          0,
+          6,
+          1
+        ],
+        [
+          3,
+          6,
+          8,
+          2,
+          25,
+          20,
+          8,
+          13,
+          39,
+          4,
+          222,
+          9,
+          13,
+          1,
+          3
+        ],
+        [
+          0,
+          5,
+          2,
+          1,
+          8,
+          8,
+          1,
+          4,
+          4,
+          5,
+          5,
+          187,
+          0,
+          5,
+          19
+        ],
+        [
+          9,
+          85,
+          64,
+          148,
+          146,
+          24,
+          141,
+          128,
+          76,
+          8,
+          69,
+          9,
+          372,
+          54,
+          39
+        ],
+        [
+          0,
+          8,
+          8,
+          14,
+          16,
+          3,
+          15,
+          10,
+          5,
+          2,
+          3,
+          11,
+          2,
+          74,
+          10
+        ],
+        [
+          0,
+          2,
+          3,
+          6,
+          21,
+          7,
+          4,
+          7,
+          11,
+          1,
+          4,
+          24,
+          9,
+          11,
+          264
+        ]
+      ],
+      "expected_calibration_error": 0.0804206661193897,
+      "macro_f1": 0.5114806783074971,
+      "per_class": {
+        "azurite": {
+          "f1": 0.8978007761966365,
+          "precision": 0.8696741854636592,
+          "recall": 0.9278074866310161,
+          "support": 374
+        },
+        "baryte": {
+          "f1": 0.1644640234948605,
+          "precision": 0.16091954022988506,
+          "recall": 0.16816816816816818,
+          "support": 333
+        },
+        "beryl": {
+          "f1": 0.5757931844888367,
+          "precision": 0.5201698513800425,
+          "recall": 0.6447368421052632,
+          "support": 380
+        },
+        "calcite": {
+          "f1": 0.38975640224859465,
+          "precision": 0.5064935064935064,
+          "recall": 0.31675126903553297,
+          "support": 985
+        },
+        "cerussite": {
+          "f1": 0.24076607387140903,
+          "precision": 0.16730038022813687,
+          "recall": 0.4292682926829268,
+          "support": 205
+        },
+        "copper": {
+          "f1": 0.7426470588235294,
+          "precision": 0.6902050113895216,
+          "recall": 0.8037135278514589,
+          "support": 377
+        },
+        "fluorite": {
+          "f1": 0.5794183445190156,
+          "precision": 0.6491228070175439,
+          "recall": 0.5232323232323233,
+          "support": 990
+        },
+        "gypsum": {
+          "f1": 0.2006079027355623,
+          "precision": 0.14601769911504425,
+          "recall": 0.32038834951456313,
+          "support": 206
+        },
+        "hematite": {
+          "f1": 0.5592841163310962,
+          "precision": 0.4816955684007707,
+          "recall": 0.6666666666666666,
+          "support": 375
+        },
+        "malachite": {
+          "f1": 0.8166877370417194,
+          "precision": 0.7764423076923077,
+          "recall": 0.8613333333333333,
+          "support": 375
+        },
+        "pyrite": {
+          "f1": 0.5298329355608592,
+          "precision": 0.4805194805194805,
+          "recall": 0.5904255319148937,
+          "support": 376
+        },
+        "pyromorphite": {
+          "f1": 0.6887661141804788,
+          "precision": 0.6470588235294118,
+          "recall": 0.7362204724409449,
+          "support": 254
+        },
+        "quartz": {
+          "f1": 0.3753784056508577,
+          "precision": 0.6098360655737705,
+          "recall": 0.27113702623906705,
+          "support": 1372
+        },
+        "smithsonite": {
+          "f1": 0.27715355805243447,
+          "precision": 0.2096317280453258,
+          "recall": 0.4088397790055249,
+          "support": 181
+        },
+        "wulfenite": {
+          "f1": 0.6338535414165666,
+          "precision": 0.5751633986928104,
+          "recall": 0.7058823529411765,
+          "support": 374
+        }
+      },
+      "top3_accuracy": 0.7702948162637977,
+      "worst_class_recall": 0.16816816816816818
+    },
+    "priority_weighted_score": 0.5115739531899779
+  },
+  "training": {
+    "best_epoch": 37,
+    "best_validation_macro_f1": 0.4909626089088191,
+    "checkpoint_sha256": "d7eb3b110d4e1961d9961e0ac6e42ec2717ea84c0fd5660caaa6965d5687b6ab",
+    "complexity": {
+      "total_parameters": 4026763,
+      "trainable_parameters": 4026763
+    },
+    "device": "cuda",
+    "gpu": "Tesla T4",
+    "training_seconds": 10380.043717858
+  },
+  "validation": {
+    "group_macro_f1": {
+      "high": 0.4757763905956257,
+      "low": 0.47285866365541124,
+      "medium": 0.5582925211529696
+    },
+    "metrics": {
+      "accuracy": 0.49825199272828974,
+      "confusion_matrix": [
+        [
+          334,
+          0,
+          2,
+          0,
+          2,
+          2,
+          12,
+          0,
+          7,
+          7,
+          1,
+          1,
+          3,
+          1,
+          1
+        ],
+        [
+          1,
+          42,
+          17,
+          48,
+          56,
+          2,
+          21,
+          34,
+          10,
+          7,
+          23,
+          3,
+          17,
+          22,
+          24
+        ],
+        [
+          0,
+          18,
+          249,
+          9,
+          9,
+          6,
+          11,
+          7,
+          9,
+          20,
+          8,
+          2,
+          13,
+          18,
+          3
+        ],
+        [
+          7,
+          76,
+          29,
+          341,
+          113,
+          15,
+          44,
+          92,
+          23,
+          5,
+          34,
+          10,
+          78,
+          77,
+          43
+        ],
+        [
+          2,
+          15,
+          5,
+          24,
+          70,
+          4,
+          3,
+          23,
+          10,
+          3,
+          16,
+          5,
+          9,
+          8,
+          7
+        ],
+        [
+          1,
+          1,
+          1,
+          0,
+          8,
+          279,
+          4,
+          1,
+          24,
+          18,
+          19,
+          3,
+          5,
+          5,
+          4
+        ],
+        [
+          22,
+          55,
+          51,
+          40,
+          44,
+          6,
+          478,
+          34,
+          45,
+          20,
+          30,
+          12,
+          61,
+          74,
+          21
+        ],
+        [
+          1,
+          24,
+          8,
+          18,
+          31,
+          2,
+          7,
+          67,
+          3,
+          1,
+          9,
+          3,
+          17,
+          7,
+          3
+        ],
+        [
+          13,
+          3,
+          6,
+          2,
+          15,
+          23,
+          13,
+          6,
+          245,
+          4,
+          23,
+          2,
+          7,
+          6,
+          7
+        ],
+        [
+          7,
+          0,
+          10,
+          0,
+          0,
+          10,
+          10,
+          2,
+          6,
+          317,
+          2,
+          4,
+          1,
+          6,
+          1
+        ],
+        [
+          0,
+          9,
+          9,
+          4,
+          19,
+          14,
+          4,
+          12,
+          36,
+          2,
+          238,
+          5,
+          11,
+          4,
+          6
+        ],
+        [
+          0,
+          2,
+          1,
+          0,
+          14,
+          3,
+          4,
+          2,
+          2,
+          2,
+          2,
+          183,
+          1,
+          11,
+          27
+        ],
+        [
+          9,
+          91,
+          54,
+          153,
+          141,
+          18,
+          136,
+          117,
+          79,
+          5,
+          83,
+          13,
+          388,
+          55,
+          41
+        ],
+        [
+          1,
+          12,
+          11,
+          13,
+          15,
+          1,
+          14,
+          4,
+          3,
+          1,
+          3,
+          12,
+          7,
+          72,
+          8
+        ],
+        [
+          1,
+          11,
+          5,
+          10,
+          18,
+          3,
+          5,
+          5,
+          3,
+          1,
+          8,
+          28,
+          5,
+          10,
+          260
+        ]
+      ],
+      "expected_calibration_error": 0.08399286443667443,
+      "macro_f1": 0.5023091918013355,
+      "per_class": {
+        "azurite": {
+          "f1": 0.8652849740932642,
+          "precision": 0.8370927318295739,
+          "recall": 0.8954423592493298,
+          "support": 373
+        },
+        "baryte": {
+          "f1": 0.12244897959183673,
+          "precision": 0.116991643454039,
+          "recall": 0.12844036697247707,
+          "support": 327
+        },
+        "beryl": {
+          "f1": 0.5928571428571429,
+          "precision": 0.5436681222707423,
+          "recall": 0.6518324607329843,
+          "support": 382
+        },
+        "calcite": {
+          "f1": 0.41358399029714976,
+          "precision": 0.5151057401812689,
+          "recall": 0.3454913880445795,
+          "support": 987
+        },
+        "cerussite": {
+          "f1": 0.1844532279314888,
+          "precision": 0.12612612612612611,
+          "recall": 0.3431372549019608,
+          "support": 204
+        },
+        "copper": {
+          "f1": 0.7332457293035479,
+          "precision": 0.7190721649484536,
+          "recall": 0.7479892761394102,
+          "support": 373
+        },
+        "fluorite": {
+          "f1": 0.5434906196702672,
+          "precision": 0.6240208877284595,
+          "recall": 0.4813695871097684,
+          "support": 993
+        },
+        "gypsum": {
+          "f1": 0.22075782537067545,
+          "precision": 0.16502463054187191,
+          "recall": 0.3333333333333333,
+          "support": 201
+        },
+        "hematite": {
+          "f1": 0.5568181818181818,
+          "precision": 0.48514851485148514,
+          "recall": 0.6533333333333333,
+          "support": 375
+        },
+        "malachite": {
+          "f1": 0.8035487959442332,
+          "precision": 0.7675544794188862,
+          "recall": 0.8430851063829787,
+          "support": 376
+        },
+        "pyrite": {
+          "f1": 0.5458715596330275,
+          "precision": 0.47695390781563124,
+          "recall": 0.6380697050938338,
+          "support": 373
+        },
+        "pyromorphite": {
+          "f1": 0.6777777777777778,
+          "precision": 0.6398601398601399,
+          "recall": 0.7204724409448819,
+          "support": 254
+        },
+        "quartz": {
+          "f1": 0.386839481555334,
+          "precision": 0.622792937399679,
+          "recall": 0.28054953000723065,
+          "support": 1383
+        },
+        "smithsonite": {
+          "f1": 0.2603978300180832,
+          "precision": 0.19148936170212766,
+          "recall": 0.4067796610169492,
+          "support": 177
+        },
+        "wulfenite": {
+          "f1": 0.6272617611580217,
+          "precision": 0.5701754385964912,
+          "recall": 0.6970509383378016,
+          "support": 373
+        }
+      },
+      "top3_accuracy": 0.7611522863935114,
+      "worst_class_recall": 0.12844036697247707
+    },
+    "priority_weighted_score": 0.499947684374786
+  },
+  "versions": {
+    "numpy": "2.4.6",
+    "python": "3.13.18",
+    "scikit-learn": "1.6.1",
+    "torch": "2.14.1+cpu",
+    "torchvision": "0.29.1+cpu"
+  }
+}
