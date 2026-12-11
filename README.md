@@ -1,45 +1,57 @@
 # AI-Assisted Mineral Identification
 
-An academic capstone project exploring the use of convolutional neural networks (CNNs) to identify mineral specimens from photographs.
+A senior software engineering capstone project at the University of Puerto Rico at Mayagüez that uses computer vision to assist in mineral identification.
 
 ## Overview
 
-The project will compare image-classification models trained on mineral photographs and make the selected model available through a web application. Users will upload a photograph of a mineral specimen and receive likely mineral classifications, confidence scores, and basic reference information.
+The application classifies photographs of 15 supported minerals, providing the most likely mineral and its confidence score. When confidence falls below the established threshold, alternative predictions are displayed.
 
-The classifier is intended to provide preliminary visual suggestions. It will not replace expert identification or laboratory testing.
+## Technical Approach
 
-## Main Goals
+We trained and evaluated ResNet-18, EfficientNet-B0, and EfficientNet-B3 using PyTorch and TorchVision in Google Colab.
 
-- Train and compare multiple CNN architectures.
-- Study how the selection of mineral classes affects classification performance.
-- Evaluate the models using independently collected images.
-- Deploy the selected model to a remote prediction service.
-- Build a web interface for uploading images and viewing results.
-- Document the reasoning, experiments, and limitations behind the final approach.
+EfficientNet-B0 was selected for its balance of classification performance and computational cost. The final model was trained from scratch for 40 epochs on a dataset of 47,697 images, incorporating background removal and PCA-based techniques.
 
-## Approach
+The application uses Streamlit for the frontend and FastAPI for the prediction service.
 
-The initial training data will come from the [Mineral Photos dataset on Kaggle](https://www.kaggle.com/datasets/floriangeillon/mineral-photos). Separate validation and test images will be collected from external sources and, if available, resources from the University of Puerto Rico at Mayagüez geology department.
+## Run Locally
 
-Model development will begin in Google Colab using Python, PyTorch, and TorchVision. Candidate models will be trained from random weight initialization and compared using measures such as accuracy, macro F1 score, per-class performance, model complexity, and training and inference time.
+### 1. Install dependencies
 
-The final system will use a web interface connected to a remotely hosted model. Geographic heatmaps and drilling recommendations may be considered as future work after the image-classification system is completed.
+From the repository root:
 
-## Status
+```bash
+python -m pip install -e ".[background]"
+python -m pip install -r src/api/requirements.txt
+python -m pip install -r src/web/requirements.txt
+```
 
-The project is currently under development. The supported mineral classes, final model, success targets, and deployment platform will be determined through experimentation and consultation with the project advisor.
+### 2. Start the API
 
-## Repository Structure
+```bash
+python -m uvicorn api_main:app --app-dir src/api --host 127.0.0.1 --port 8000
+```
 
-- `configs/`: Shared experiment settings that every team member must use.
-- `notebooks/`: Dataset preparation and Google Colab entry-point notebooks.
-- `scripts/`: Command-line scripts for running the experiments.
-- `src/model/`: Shared model training, evaluation, preprocessing, and inference code.
-- `results/`: Small, version-controlled experiment summaries.
-- `docs/`: Architecture, research notes, meeting notes, and reports.
-- `src/api/`: Future remote prediction API service.
-- `src/web/`: Future web application interface.
+### 3. Start the frontend
+
+In a separate terminal:
+
+```bash
+python -m streamlit run src/web/app.py
+```
+
+Open http://localhost:8501 in your browser. Both services must remain running for predictions to work.
+
+## Limitations
+
+The classifier recognizes only the 15 supported minerals. Prediction performance may vary depending on image quality, lighting, and similarities between specimens. The application is not a substitute for expert identification or laboratory testing.
 
 ## Team
 
-Developed by a three-person senior software engineering capstone team at the University of Puerto Rico at Mayagüez under the guidance of Professor Kumar.
+University of Puerto Rico at Mayagüez — Fall 2026
+
+- Kiara N. Pérez Rivera
+- Jorge L. Rivera González
+- Cruz Y. Díaz Rivera
+
+**Advisor:** Dr. Venkataramani Kumar
