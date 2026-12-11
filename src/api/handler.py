@@ -18,8 +18,7 @@ preds = {'predictions':
           {'mineral': 'pyrite', 'confidence': 0.0018029025672341074, 'group': 'low'}], 
           'low_confidence': False, 'threshold': 0.6551566396847271, 'background_removed': None}
 
-# TODO change model save file to new model save .pt
-MODEL_SAVE_FILE = ""
+MODEL_SAVE_FILE = "artifacts/final_model"
 
 # TODO ensure this is working with 'big' model
 MODEL_ATTRIBUTE_COUNT = 15

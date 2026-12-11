@@ -70,53 +70,52 @@ def normalize_confidence(value: Any) -> float | None:
 def parse_prediction(
     data: dict[str, Any],
 ) -> tuple[str | None, float | None, list[dict[str, Any]]]:
-    """Accept the planned response names while the API is still evolving."""
-    mineral = data.get("predicted_mineral") or data.get("prediction") or data.get("mineral")
+    """Extract the prediction and candidates from the API response."""
+    mineral = data.get("most_likely_mineral")
     confidence = normalize_confidence(data.get("confidence"))
-    candidates = data.get("top_predictions") or data.get("predictions") or []
 
-    if isinstance(mineral, dict):
-        confidence = normalize_confidence(mineral.get("confidence", confidence))
-        mineral = mineral.get("mineral") or mineral.get("label") or mineral.get("class")
-
-    if not isinstance(candidates, list):
-        candidates = []
+    raw_predictions = data.get("raw_predictions", {})
+    candidates = raw_predictions.get("predictions", [])
 
     return mineral, confidence, candidates
-
 
 def show_prediction(data: dict[str, Any]) -> None:
     """Display the prediction returned by the API."""
     mineral, confidence, candidates = parse_prediction(data)
 
-    if mineral is None:
-        st.warning("The prediction service responded, but its result format is not recognized yet.")
-        with st.expander("View API response"):
-            st.json(data)
+    if mineral is None or confidence is None:
+        st.warning("The prediction service returned an invalid result.")
         return
 
-    st.success("Prediction completed")
-    result_column, confidence_column = st.columns(2)
-    result_column.metric("Predicted mineral", str(mineral).title())
-    confidence_column.metric(
-        "Confidence",
-        f"{confidence:.1%}" if confidence is not None else "Not provided",
-    )
+    raw_predictions = data.get("raw_predictions", {})
+    low_confidence = raw_predictions.get("low_confidence", False)
 
-    if candidates:
-        st.subheader("Top predictions")
-        for index, candidate in enumerate(candidates[:3], start=1):
-            if not isinstance(candidate, dict):
-                continue
-            label = candidate.get("mineral") or candidate.get("label") or candidate.get("class")
-            score = normalize_confidence(candidate.get("confidence") or candidate.get("probability"))
-            if label:
-                score_text = f" - {score:.1%}" if score is not None else ""
-                st.write(f"{index}. **{str(label).title()}**{score_text}")
+    if low_confidence:
+        st.warning(
+            "The model is uncertain about this specimen. "
+            "Consider the alternative predictions below."
+        )
+    else:
+        st.success("Prediction completed")
+
+    result_column, confidence_column = st.columns(2)
+
+    result_column.metric("Most likely mineral", mineral.title())
+    confidence_column.metric("Confidence", f"{confidence:.1%}")
+
+    if low_confidence and len(candidates) > 1:
+        st.subheader("Alternative predictions")
+        
+        for candidate in candidates[1:3]:
+            label = candidate["mineral"]
+            score = candidate["confidence"]
+
+            st.write(f"**{label.title()}** — {score:.1%}")
+            st.progress(score)
 
     st.caption(
-        "Treat this result as a preliminary suggestion and confirm it with physical "
-        "tests or an expert."
+        "Treat this result as a preliminary suggestion and confirm it "
+        "with physical tests or an expert."
     )
 
 
