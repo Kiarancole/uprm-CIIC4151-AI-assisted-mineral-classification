@@ -1,6 +1,8 @@
 # Experiment Results
 
-Commit the small JSON result files produced by the shared training pipeline. Do not commit dataset archives or PyTorch checkpoints.
+This directory stores training histories, evaluation results, and experiment summaries produced by the shared training pipeline. Dataset archives, intermediate checkpoints, and embedding caches are maintained in Google Drive.
+
+## Preliminary Experiments
 
 Expected layout:
 
@@ -15,7 +17,7 @@ After all three groups finish, the model folder also contains `aggregate_prelimi
 Smoke-test outputs use a `seed_42_smoke/` directory and `aggregate_smoke.json`; do not include them in the comparison.
 
 
-## Post-preliminary experiments
+## Post-Preliminary experiments
 
 Live under `results/experiments/`:
 
@@ -26,3 +28,16 @@ results/experiments/<experiment>/<model>/
 ```
 
 `scripts/compare_experiments.py` writes `<model>_ledger.json` and `<model>_ledger.md`, which compare every experiment with the frozen baseline in `results/preliminary/`. Keep embedding caches (`.npz`) and checkpoints in Drive.
+
+
+## Final Model Results
+
+The `final/` directory contains the evaluation results for the combined 15-class EfficientNet-B0 model.
+
+- `efficientnet_b0/`: 20-epoch model trained without background removal.
+- `efficientnet_b0_15class_u2net/`: 40-epoch model trained with background removal.
+
+Each experiment includes its training history, evaluation summary, model metadata, and performance report.
+
+The selected inference artifacts are stored in `artifacts/final_model/`.
+

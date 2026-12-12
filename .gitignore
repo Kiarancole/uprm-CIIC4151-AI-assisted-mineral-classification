@@ -47,6 +47,7 @@ datasets/
 
 # PyTorch Model Checkpoints
 *.pt
+!artifacts/final_model/network.pt
 *.pth
 *.ckpt
 *.bin
